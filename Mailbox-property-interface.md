@@ -41,7 +41,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
 
 ### VideoCore
 #### Get firmware revision
- * ID: 0x00000001
+ * Tag: 0x00000001
  * Request:
    * Length: 0
  * Response:
@@ -51,7 +51,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
 
 ### Hardware
 #### Get board model
- * ID: 0x00010001
+ * Tag: 0x00010001
  * Request:
    * Length: 0
  * Response:
@@ -60,7 +60,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
      * u32: board model
 
 #### Get board revision
- * ID: 0x00010002
+ * Tag: 0x00010002
  * Request:
    * Length: 0
  * Response:
@@ -69,7 +69,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
      * u32: board revision
 
 #### Get board MAC address
- * ID: 0x00010003
+ * Tag: 0x00010003
  * Request:
    * Length: 0
  * Response:
@@ -78,7 +78,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
      * u8...: MAC address in network byte order
 
 #### Get board serial
- * ID: 0x00010004
+ * Tag: 0x00010004
  * Request:
    * Length: 0
  * Response:
@@ -88,7 +88,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
 
 ### Config
 #### Get command line
- * ID: 0x00040001
+ * Tag: 0x00040001
  * Request:
    * Length: 0
  * Response:
@@ -104,7 +104,7 @@ Unique device IDs:
  * 0x00000003: USB HCD
 
 #### Get power state
- * ID: 0x00020001
+ * Tag: 0x00020001
  * Request:
    * Length: 4
    * Value:
@@ -118,7 +118,7 @@ Unique device IDs:
 Response indicates current state.
 
 #### Get timing
- * ID: 0x00020002
+ * Tag: 0x00020002
  * Request:
    * Length: 4
    * Value:
@@ -131,32 +131,32 @@ Response indicates current state.
 Response indicates wait time required after turning a device on before power is stable.
 
 #### Set power state
-  * ID: 0x00028001
-  * Request:
-    * Length: 4
-    * Value:
-      * u32: device id
-      * u32: state (0x0 off, 0x1 on without waiting, 0x2 on with wait)
-  * Response:
-    * Length: 8
-    * Value:
-      * u32: device id
-      * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
+ * Tag: 0x00028001
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: device id
+     * u32: state (0x0 off, 0x1 on without waiting, 0x2 on with wait)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: device id
+     * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
 
 Response indicates new state, with/without waiting for the power to become stable.
 
 ### Clocks
 Unique clock IDs:
- * 0x000000001 EMMC
- * 0x000000002 UART
- * 0x000000003 ARM
- * 0x000000004 CORE
- * 0x000000005 V3D
- * 0x000000006 H264
- * 0x000000007 ISP
+ * 0x000000001: EMMC
+ * 0x000000002: UART
+ * 0x000000003: ARM
+ * 0x000000004: CORE
+ * 0x000000005: V3D
+ * 0x000000006: H264
+ * 0x000000007: ISP
 
 #### Get clock state
- * ID: 0x00030001
+ * Tag: 0x00030001
  * Request:
    * Length: 4
    * Value:
@@ -168,7 +168,7 @@ Unique clock IDs:
      * u32: state (0x0 off, 0x1 on)
 
 #### Set clock state
- * ID: 0x00038001
+ * Tag: 0x00038001
  * Request:
    * Length: 8
    * Value:
@@ -181,7 +181,7 @@ Unique clock IDs:
      * u32: state (0x0 off, 0x1 on)
 
 #### Get clock rate
- * ID: 0x00030002
+ * Tag: 0x00030002
  * Request:
    * Length: 4
    * Value:
@@ -195,7 +195,7 @@ Unique clock IDs:
 Next enable rate should be returned even if the clock is not running.
 
 #### Set clock rate
- * ID: 0x00038002
+ * Tag: 0x00038002
  * Request:
    * Length: 8
    * Value:
@@ -212,7 +212,7 @@ Next enable rate should be returned even if the clock is not running.
 ### Frame Buffer
 
 #### Set buffer alignment
- * ID: 0x00048001
+ * Tag: 0x00048001
  * Request:
    * Length: 4
    * Value:
@@ -225,7 +225,7 @@ Next enable rate should be returned even if the clock is not running.
 The response may not be the same as the request so it must be checked.
 
 #### Get buffer
- * ID: 0x00040002
+ * Tag: 0x00040002
  * Request:
    * Length: 0
  * Response:
@@ -238,7 +238,7 @@ The response may not be the same as the request so it must be checked.
 The allocated buffer may be larger than the usable size. The caller should not access beyond the usable size.
 
 #### Set buffer
- * ID: 0x00048002
+ * Tag: 0x00048002
  * Request:
    * Length: 12
    * Value:
@@ -255,7 +255,7 @@ The allocated buffer may be larger than the usable size. The caller should not a
 The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values or all zeros for unsupported.
 
 #### Get width
- * ID: 0x00040003
+ * Tag: 0x00040003
  * Request:
    * Length: 0
  * Response:
@@ -264,7 +264,7 @@ The response may not be the same as the request so it must be checked. If the ch
      * u32: width in pixels
 
 #### Set width
- * ID: 0x00048003
+ * Tag: 0x00048003
  * Request:
    * Length: 4
    * Value:
@@ -274,10 +274,10 @@ The response may not be the same as the request so it must be checked. If the ch
    * Value:
      * u32: width in pixels
 
-The response may not be the same as the request so it must be checked. May be the previous width or 0 for unusupported.
+The response may not be the same as the request so it must be checked. May be the previous width or 0 for unsupported.
 
 #### Get height
- * ID: 0x00040004
+ * Tag: 0x00040004
  * Request:
    * Length: 0
  * Response:
@@ -286,7 +286,7 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: height in pixels
 
 #### Set height
- * ID: 0x00048004
+ * Tag: 0x00048004
  * Request:
    * Length: 4
    * Value:
@@ -296,10 +296,10 @@ The response may not be the same as the request so it must be checked. May be th
    * Value:
      * u32: height in pixels
 
-The response may not be the same as the request so it must be checked. May be the previous height or 0 for unusupported.
+The response may not be the same as the request so it must be checked. May be the previous height or 0 for unsupported.
 
 #### Get depth
- * ID: 0x00040005
+ * Tag: 0x00040005
  * Request:
    * Length: 0
  * Response:
@@ -308,7 +308,7 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: depth in bits
 
 #### Set depth
- * ID: 0x00048005
+ * Tag: 0x00048005
  * Request:
    * Length: 4
    * Value:
@@ -318,4 +318,4 @@ The response may not be the same as the request so it must be checked. May be th
    * Value:
      * u32: depth in bits
 
-The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unusupported.
+The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unsupported.
