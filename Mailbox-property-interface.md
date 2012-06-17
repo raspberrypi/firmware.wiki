@@ -312,10 +312,10 @@ The response may not be the same as the request so it must be checked. May be th
  * Request:
    * Length: 4
    * Value:
-     * u32: height in bits
+     * u32: depth in bits
  * Response:
    * Length: 4
    * Value:
-     * u32: height in bits
+     * u32: depth in bits
 
 The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unusupported.
