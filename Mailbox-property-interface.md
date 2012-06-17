@@ -329,8 +329,8 @@ The response may not be the same as the request so it must be checked. May be th
 
 The response may not be the same as the request so it must be checked. 
 
-#### Get AlphaMode
- * ID: 0x00040007
+#### Get Alpha Mode
+ * Tag: 0x00040007
  * Request:
    * Length: 0
  * Response:
@@ -340,8 +340,8 @@ The response may not be the same as the request so it must be checked.
                    0x1 Alpha channel reversed, 0 = fully transparent,
                    0x2 Alpha channel ignored)
 
-#### Set AlphaMode
- * ID: 0x00048007
+#### Set Alpha Mode
+ * Tag: 0x00048007
  * Request:
    * Length: 4
    * Value:
