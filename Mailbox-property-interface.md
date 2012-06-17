@@ -66,6 +66,17 @@ Tag format:
    * Value:
      * u8...: MAC address in network byte order
 
+### Config
+#### Get command line
+ * ID: 0x00040001
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: variable
+   * Value:
+     * u8...: ASCII command line string
+Caller should not assume the string is null terminated
+
 ### Power 
 Device IDs:
  * 0x00000000: SD Card
