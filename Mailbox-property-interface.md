@@ -1,4 +1,6 @@
-The mailbox interface has 28 bits available for the value. All u32 values are in host CPU endian order.
+* The mailbox interface has 28 bits available for the value.
+* All u32 values are in host CPU endian order.
+* The response overwrites the request.
 
 Mailbox messages:
  * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
