@@ -362,23 +362,21 @@ The response may not be the same as the request so it must be checked.
  * Response:
    * Length: 4
    * Value:
-     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
-                   0x1 Alpha channel reversed, 0 = fully transparent,
-                   0x2 Alpha channel ignored)
+     * u32: state
+ * State:
+       * 0x0: Alpha channel enabled (0 = fully opaque)
+       * 0x1: Alpha channel reversed (0 = fully transparent)
+       * 0x2: Alpha channel ignored
 
 #### Set Alpha Mode
  * Tag: 0x00048007
  * Request:
    * Length: 4
    * Value:
-     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
-                   0x1 Alpha channel reversed, 0 = fully transparent,
-                   0x2 Alpha channel ignored)
+     * u32: state (as above)
  * Response:
    * Length: 4
    * Value:
-     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
-                   0x1 Alpha channel reversed, 0 = fully transparent,
-                   0x2 Alpha channel ignored)
+     * u32: state (as above)
 
 The response may not be the same as the request so it must be checked. 
