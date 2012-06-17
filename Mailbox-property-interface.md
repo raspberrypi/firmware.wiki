@@ -6,6 +6,7 @@
 * Response may include unsolicited tags.
 * Response tag lengths may be longer than expected if additional information is provided in a future format.
   * Incompatible changes require a new tag.
+  * Tag length can be used to imply the version of the request/response.
 * Tags should be processed in order except where an interface requires multiple tags for a single operation (like the frame buffer).
 
 Mailbox messages:
