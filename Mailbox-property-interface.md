@@ -1,6 +1,6 @@
 * The mailbox interface has 28 bits available for the value.
-* All u32 values are in host CPU endian order.
-* The response overwrites the request.
+* All u32/u16 values are in host CPU endian order.
+* The response overwrites the request, suggested implementation is to build a response and then memcpy it.
 
 Mailbox messages:
  * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
@@ -31,22 +31,40 @@ Tag format:
 ### VideoCore
 #### Get firmware revision
  * ID: 0x00000001
- * Length: 0 (in request), 4 (in response)
- * Value:
-   * u32: firmware revision
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: firmware revision
 
 ### Hardware
 #### Get board model
  * ID: 0x00010001
- * Length: 0 (in request), 4 (in response)
- * Value:
-   * u32: board model
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: board model
 
 #### Get board revision
  * ID: 0x00010002
- * Length: 0 (in request), 4 (in response)
- * Value:
-   * u32: board revision
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: board revision
+
+#### Get board MAC address
+ * ID: 0x00010003
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 6
+   * Value:
+     * u8...: MAC address in network byte order
 
 ### Power 
 Device IDs:
@@ -55,17 +73,101 @@ Device IDs:
 
 #### Get power state
  * ID: 0x00020001
- * Length: 4 (in request), 8 (in response)
- * Value:
-   * u32: device id
-   * u32: state (0x0 off, 0x1 on)
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: device id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: device id
+     * u32: state (0x0 off, 0x1 on, 0x2 device does not exist)
 Response indicates current state
 
-#### Set power state
-  * ID: 0x00020002
-  * Length: 8 (in request), 8 (in response)
-  * Value:
-    * u32: device id
-    * u32: state (0x0 off, 0x1 on)
-Response indicates new state
+#### Get timing
+ * ID: 0x00020002
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: device id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: enable wait time in microseconds
+Response indicates wait time required after turning a device on before power is stable
 
+#### Set power state
+  * ID: 0x00028001
+  * Request:
+    * Length: 4
+    * Value:
+      * u32: device id
+      * u32: state (0x0 off, 0x1 on without waiting, 0x2 on with wait)
+  * Response:
+    * Length: 8
+    * Value:
+      * u32: device id
+      * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
+Response indicates new state, with/without waiting for the power to become stable
+
+### Clocks
+Clock IDs:
+ * 0x000000001 EMMC
+ * 0x000000002 UART
+ * 0x000000003 ARM
+ * 0x000000004 CORE
+ * 0x000000005 V3D
+ * 0x000000006 H264
+ * 0x000000007 ISP
+
+#### Get clock state
+ * ID: 0x00030001
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: clock id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: state (0x0 off, 0x1 on)
+
+#### Set clock state
+ * ID: 0x00038001
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: state (0x0 off, 0x1 on)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: state (0x0 off, 0x1 on)
+
+#### Get clock rate
+ * ID: 0x00030002
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: clock id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+Next enable rate should be returned even if the clock is not running
+
+#### Set clock rate
+ * ID: 0x00038002
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+Next enable rate should be returned even if the clock is not running
