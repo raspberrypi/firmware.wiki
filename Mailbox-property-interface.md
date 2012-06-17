@@ -1,5 +1,5 @@
 * The mailbox interface has 28 bits available for the value.
-* All u32/u16 values are in host CPU endian order.
+* All u64/u32/u16 values are in host CPU endian order.
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
 
 Mailbox messages:
@@ -65,6 +65,15 @@ Tag format:
    * Length: 6
    * Value:
      * u8...: MAC address in network byte order
+
+#### Get board serial
+ * ID: 0x00010004
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u64: board serial
 
 ### Config
 #### Get command line
