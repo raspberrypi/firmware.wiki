@@ -126,6 +126,7 @@ Response indicates current state.
  * Response:
    * Length: 8
    * Value:
+     * u32: device id
      * u32: enable wait time in microseconds
 
 Response indicates wait time required after turning a device on before power is stable.
@@ -133,7 +134,7 @@ Response indicates wait time required after turning a device on before power is 
 #### Set power state
  * Tag: 0x00028001
  * Request:
-   * Length: 4
+   * Length: 8
    * Value:
      * u32: device id
      * u32: state (0x0 off, 0x1 on without waiting, 0x2 on with wait)
@@ -260,7 +261,7 @@ The allocated buffer may be larger than the usable size. The caller should not a
 
 The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values or all zeros for unsupported.
 
-#### Get width/height
+#### Get physical width/height
  * Tag: 0x00040003
  * Request:
    * Length: 0
@@ -270,8 +271,33 @@ The response may not be the same as the request so it must be checked. If the ch
      * u32: width in pixels
      * u32: height in pixels
 
-#### Set width/height
+#### Set physical width/height
  * Tag: 0x00048003
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+
+The response may not be the same as the request so it must be checked. May be the previous width/height or 0 for unsupported.
+
+#### Get virtual width/height
+ * Tag: 0x00040004
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+
+#### Set virtual width/height
+ * Tag: 0x00048004
  * Request:
    * Length: 8
    * Value:
