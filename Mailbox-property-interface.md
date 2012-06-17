@@ -27,9 +27,10 @@ Mailbox messages:
      * All other values reserved
 
 Buffer contents:
- * u32: buffer size in bytes (including this header value and the end tag)
+ * u32: buffer size in bytes (including this header value, the end tag and padding)
  * u8...: sequence of concatenated tags
  * u32: 0x0 (end tag)
+ * u8...: padding
 
 Tag format:
  * u32: tag identifier
