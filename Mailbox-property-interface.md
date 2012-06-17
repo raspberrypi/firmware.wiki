@@ -558,32 +558,6 @@ The response may not be the same as the request so it must be checked.
    * Value:
      * u32: bytes per line
 
-#### Test pitch
- * Tag: 0x00044008
- * Request:
-   * Length: 8
-   * Value:
-     * u32: bytes per line
- * Response:
-   * Length: 8
-   * Value:
-     * u32: bytes per line
-
-Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
-
-#### Set pitch
- * Tag: 0x00048008
- * Request:
-   * Length: 4
-   * Value:
-     * u32: bytes per line
- * Response:
-   * Length: 4
-   * Value:
-     * u32: bytes per line
-
-The response may not be the same as the request so it must be checked. May be the previous pitch or 0 for unsupported.
-
 #### Get virtual offset
  * Tag: 0x00040009
  * Request:
