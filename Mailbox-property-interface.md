@@ -89,7 +89,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
 
 ### Config
 #### Get command line
- * Tag: 0x00040001
+ * Tag: 0x00050001
  * Request:
    * Length: 0
  * Response:
@@ -102,7 +102,14 @@ Caller should not assume the string is null terminated.
 ### Power 
 Unique device IDs:
  * 0x00000000: SD Card
+ * 0x00000001: UART0
+ * 0x00000002: UART1
  * 0x00000003: USB HCD
+ * 0x00000004: I2C0
+ * 0x00000005: I2C1
+ * 0x00000006: I2C2
+ * 0x00000007: SPI
+ * 0x00000008: CCP2TX
 
 #### Get power state
  * Tag: 0x00020001
