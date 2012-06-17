@@ -1,6 +1,9 @@
 * All u64/u32/u16 values are in host CPU endian order.
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
 * Unknown tags are ignored (there won't be a matching tag in the response).
+* Response may include unsolicited tags.
+* Response tag lengths may be longer than expected if additional information is provided in a future format.
+  * Incompatible changes require a new tag.
 
 Mailbox messages:
  * The mailbox interface has 28 bits (MSB) available for the value and 4 bits (LSB) for the channel (0x8).
