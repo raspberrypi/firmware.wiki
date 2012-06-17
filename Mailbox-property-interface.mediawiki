@@ -4,6 +4,7 @@ The mailbox interface has 28 bits available for the value. All u32 values are in
 ** Request codes:
 *** 0x0: process request
 *** All other values reserved
+
 * Response message: 24 bits (MSB) buffer address, 4 bits (LSB) response code
 ** Response codes:
 *** 0x0: request successful
