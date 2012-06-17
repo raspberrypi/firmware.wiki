@@ -90,6 +90,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
      * u64: board serial
 
 ### Config
+
 #### Get command line
  * Tag: 0x00050001
  * Request:
@@ -102,7 +103,8 @@ Tag value is padded at the end to make it aligned to 32 bits.
 Caller should not assume the string is null terminated.
 
 ### Shared resource management
-#### Get DMA channels mask
+
+#### Get DMA channels
  * Tag: 0x00060001
  * Request:
    * Length: 0
