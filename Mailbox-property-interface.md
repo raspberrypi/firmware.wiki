@@ -229,7 +229,7 @@ The response may not be the same as the request so it must be checked.
  * Request:
    * Length: 0
  * Response:
-   * Length: 8
+   * Length: 12
    * Value:
      * u32: buffer base address in bytes
      * u32: buffer limit in bytes (usable)
@@ -240,19 +240,19 @@ The allocated buffer may be larger than the usable size. The caller should not a
 #### Set buffer
  * ID: 0x00048002
  * Request:
-   * Length: 8
+   * Length: 12
    * Value:
      * u32: buffer base in bytes (if 0, caller can support a new buffer base address)
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
  * Response:
-   * Length: 8
+   * Length: 12
    * Value:
      * u32: buffer base address in bytes
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
 
-The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the size. Setting the size to 0 deallocates it. May return the previous values or all zeros for unusupported.
+The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values or all zeros for unsupported.
 
 #### Get width
  * ID: 0x00040003
