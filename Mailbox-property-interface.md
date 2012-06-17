@@ -210,6 +210,12 @@ Next enable rate should be returned even if the clock is not running.
 Next enable rate should be returned even if the clock is not running.
 
 ### Frame Buffer
+All tags in the request are expected to be processed in one operation.
+For example:
+ 1. The current values/defaults are loaded into a temporary struct
+ 2. The tags are used to overwrite some or all of the values
+ 3. Validation occurs
+ 4. The changes are applied and responses based on the requested tags are written to the buffer
 
 #### Set buffer alignment
  * Tag: 0x00048001
