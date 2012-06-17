@@ -235,3 +235,88 @@ The allocated buffer may be larger than the usable size. The caller should not a
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
 The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the size. Setting the size to 0 deallocates it.
+
+#### Get width
+ * ID: 0x00040003
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: width in pixels
+
+#### Set width
+ * ID: 0x00048003
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: width in pixels
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: width in pixels
+The response may not be the same as the request so it must be checked.
+
+#### Get height
+ * ID: 0x00040004
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: height in pixels
+
+#### Set height
+ * ID: 0x00048004
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: height in pixels
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: height in pixels
+The response may not be the same as the request so it must be checked.
+
+#### Get depth
+ * ID: 0x00040005
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: depth in bits
+
+#### Set depth
+ * ID: 0x00048005
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: height in bits
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: height in bits
+The response may not be the same as the request so it must be checked.
+
+#### Get ignore alpha
+ * ID: 0x00040006
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 1
+   * Value:
+     * u8: 0 = use alpha, 1 = ignore alpha
+The response may not be the same as the request so it must be checked.
+
+#### Set ignore alpha
+ * ID: 0x00048006
+ * Request:
+   * Length: 1
+   * Value:
+     * u8: 0 = use alpha, 1 = ignore alpha
+ * Response:
+   * Length: 1
+   * Value:
+     * u8: 0 = use alpha, 1 = ignore alpha
+The response may not be the same as the request so it must be checked.
