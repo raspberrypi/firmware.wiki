@@ -101,6 +101,21 @@ Tag value is padded at the end to make it aligned to 32 bits.
 
 Caller should not assume the string is null terminated.
 
+### Shared resource management
+#### Get DMA channels mask
+ * Tag: 0x00060001
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: mask
+   * Mask:
+     * Bits 0-15: DMA channels 0-15 (0=do not use, 1=usable)
+     * Bits 16-31: reserved for future use
+
+Caller assumes that the VC has enabled all the usable DMA channels.
+
 ### Power 
 Unique device IDs:
  * 0x00000000: SD Card
