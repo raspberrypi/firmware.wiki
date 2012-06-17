@@ -1,6 +1,7 @@
 * The mailbox interface has 28 bits available for the value.
 * All u64/u32/u16 values are in host CPU endian order.
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
+* Unknown tags are ignored.
 
 Mailbox messages:
  * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
@@ -11,7 +12,7 @@ Mailbox messages:
  * Response message: 24 bits (MSB) buffer address, 4 bits (LSB) response code
    * Response codes:
      * 0x0: request successful
-     * 0x1: invalid buffer size (less than 8 bytes, which is the minimum for an empty response)
+     * 0x1: unsupported request code or invalid buffer size (less than 8 bytes, which is the minimum for an empty response)
      * 0x2: error parsing request buffer (partial response)
      * 0x3: buffer too small for response (partial response)
      * All other values reserved
@@ -84,10 +85,10 @@ Tag format:
    * Length: variable
    * Value:
      * u8...: ASCII command line string
-Caller should not assume the string is null terminated
+Caller should not assume the string is null terminated.
 
 ### Power 
-Device IDs:
+Unique device IDs:
  * 0x00000000: SD Card
  * 0x00000003: USB HCD
 
@@ -102,7 +103,7 @@ Device IDs:
    * Value:
      * u32: device id
      * u32: state (0x0 off, 0x1 on, 0x2 device does not exist)
-Response indicates current state
+Response indicates current state.
 
 #### Get timing
  * ID: 0x00020002
@@ -114,7 +115,7 @@ Response indicates current state
    * Length: 8
    * Value:
      * u32: enable wait time in microseconds
-Response indicates wait time required after turning a device on before power is stable
+Response indicates wait time required after turning a device on before power is stable.
 
 #### Set power state
   * ID: 0x00028001
@@ -128,10 +129,10 @@ Response indicates wait time required after turning a device on before power is 
     * Value:
       * u32: device id
       * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
-Response indicates new state, with/without waiting for the power to become stable
+Response indicates new state, with/without waiting for the power to become stable.
 
 ### Clocks
-Clock IDs:
+Unique clock IDs:
  * 0x000000001 EMMC
  * 0x000000002 UART
  * 0x000000003 ARM
@@ -176,7 +177,7 @@ Clock IDs:
    * Value:
      * u32: clock id
      * u32: rate (in Hz)
-Next enable rate should be returned even if the clock is not running
+Next enable rate should be returned even if the clock is not running.
 
 #### Set clock rate
  * ID: 0x00038002
@@ -190,4 +191,46 @@ Next enable rate should be returned even if the clock is not running
    * Value:
      * u32: clock id
      * u32: rate (in Hz)
-Next enable rate should be returned even if the clock is not running
+Next enable rate should be returned even if the clock is not running.
+
+### Frame Buffer
+
+#### Set buffer alignment
+ * ID: 0x00048001
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: alignment in bytes
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: alignment in bytes
+The response may not be the same as the request so it must be checked.
+
+#### Get buffer
+ * ID: 0x00040002
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: buffer base address in bytes
+     * u32: buffer limit in bytes (usable)
+     * u32: buffer size in bytes (allocated)
+The allocated buffer may be larger than the usable size. The caller should not access beyond the usable size.
+
+#### Set buffer
+ * ID: 0x00048002
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: buffer base in bytes (if 0, caller can support a new buffer base address)
+     * u32: buffer limit in bytes (usable)
+     * u32: buffer size in bytes (allocated)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: buffer base address in bytes
+     * u32: buffer limit in bytes (usable)
+     * u32: buffer size in bytes (allocated)
+The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the size. Setting the size to 0 deallocates it.
