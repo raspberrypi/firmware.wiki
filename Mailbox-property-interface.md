@@ -156,6 +156,8 @@ Unique clock IDs:
  * 0x000000006: H264
  * 0x000000007: ISP
 
+All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50/100MHz for EMMC, not the dividers applied using the peripheral.
+
 #### Get clock state
  * Tag: 0x00030001
  * Request:
