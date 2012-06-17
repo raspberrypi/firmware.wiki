@@ -247,7 +247,11 @@ Next enable rate should be returned even if the clock is not running. A rate of 
 Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
 
 ### Frame Buffer
-All tags in the request are expected to be processed in one operation.
+ * All tags in the request are processed in one operation.
+ * It is not valid to mix Get/Test/Set tags in the same operation and no tags will be returned.
+ * If an allocate buffer tag is omitted when setting parameters, then no change occurs
+unless it can be accommodated without changing the buffer base or size.
+
 For example:
  1. The current values/defaults are loaded into a temporary struct
  2. The tags are used to overwrite some or all of the values
@@ -256,7 +260,7 @@ For example:
 
 Duplicating the same tag in one request/response is prohibited. The expected result is either an error or implementation specified undefined behaviour (such as only using the last instance of the tag).
 
-#### Get buffer
+#### Allocate buffer
  * Tag: 0x00040001
  * Request:
    * Length: 4
@@ -267,9 +271,6 @@ Duplicating the same tag in one request/response is prohibited. The expected res
    * Value:
      * u32: frame buffer base address in bytes
      * u32: frame buffer size in bytes
-
-If a get buffer tag is omitted when setting parameters, then no change occurs
-unless it can be accommodated without changing the buffer base or size.
 
 If the requested alignment is unsupported then the current base and size (which may be 0 if not allocated) is returned and no change occurs.
 
