@@ -123,7 +123,11 @@ Unique device IDs:
    * Length: 8
    * Value:
      * u32: device id
-     * u32: state (0x0 off, 0x1 on, 0x2 device does not exist)
+     * u32: state
+   * State:
+     * Bit 0: 0=off, 1=on
+     * Bit 1: 0=device exists, 1=device does not exist
+     * Bits 2-31: reserved for future use
 
 Response indicates current state.
 
@@ -139,7 +143,7 @@ Response indicates current state.
      * u32: device id
      * u32: enable wait time in microseconds
 
-Response indicates wait time required after turning a device on before power is stable.
+Response indicates wait time required after turning a device on before power is stable. Returns 0 wait time if the device does not exist.
 
 #### Set power state
  * Tag: 0x00028001
@@ -147,12 +151,20 @@ Response indicates wait time required after turning a device on before power is 
    * Length: 8
    * Value:
      * u32: device id
-     * u32: state (0x0 off, 0x1 on without waiting, 0x2 on with wait)
+     * u32: state
+   * State:
+     * Bit 0: 0=off, 1=on
+     * Bit 1: 0=do not wait, 1=wait
+     * Bits 2-31: reserved for future use (set to 0)
  * Response:
    * Length: 8
    * Value:
      * u32: device id
      * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
+   * State:
+     * Bit 0: 0=off (failed), 1=on (ok)
+     * Bit 1: 0=device exists, 1=device does not exist
+     * Bits 2-31: reserved for future use
 
 Response indicates new state, with/without waiting for the power to become stable.
 
@@ -178,7 +190,11 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on, 0x2 clock does not exist)
+     * u32: state
+   * State:
+     * Bit 0: 0=off, 1=on
+     * Bit 1: 0=clock exists, 1=clock does not exist
+     * Bits 2-31: reserved for future use
 
 #### Set clock state
  * Tag: 0x00038001
@@ -186,12 +202,20 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on)
+     * u32: state
+   * State:
+     * Bit 0: 0=off, 1=on
+     * Bit 1: 0=clock exists, 1=clock does not exist
+     * Bits 2-31: reserved for future use (set to 0)
  * Response:
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on, 0x2 clock does not exist)
+     * u32: state
+   * State:
+     * Bit 0: 0=off, 1=on
+     * Bit 1: 0=clock exists, 1=clock does not exist
+     * Bits 2-31: reserved for future use
 
 #### Get clock rate
  * Tag: 0x00030002
