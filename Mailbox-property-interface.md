@@ -8,7 +8,9 @@
   * Incompatible changes require a new tag.
 
 Mailbox messages:
- * The mailbox interface has 28 bits (MSB) available for the value and 4 bits (LSB) for the channel (0x8).
+ * The mailbox interface has 28 bits (MSB) available for the value and 4 bits (LSB) for the channel.
+   * Channel 8: Request from ARM for response by VC
+   * Channel 9: Request from VC for response by ARM
 
  * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
    * Request codes:
@@ -35,7 +37,7 @@ Tag format:
 
 Tag value is padded at the end to make it aligned to 32 bits.
 
-## Tags
+## Tags (ARM to VC)
 
 ### VideoCore
 #### Get firmware revision
