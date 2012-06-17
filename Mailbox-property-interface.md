@@ -1,7 +1,7 @@
 * The mailbox interface has 28 bits available for the value.
 * All u64/u32/u16 values are in host CPU endian order.
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
-* Unknown tags are ignored.
+* Unknown tags are ignored (there won't be a matching tag in the response).
 
 Mailbox messages:
  * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
