@@ -30,6 +30,7 @@ Tag format:
  * u32: tag identifier
  * u32: length in bytes
  * u8...: value
+
 Tag value is padded at the end to make it aligned to 32 bits.
 
 ## Tags
@@ -90,6 +91,7 @@ Tag value is padded at the end to make it aligned to 32 bits.
    * Length: variable
    * Value:
      * u8...: ASCII command line string
+
 Caller should not assume the string is null terminated.
 
 ### Power 
@@ -108,6 +110,7 @@ Unique device IDs:
    * Value:
      * u32: device id
      * u32: state (0x0 off, 0x1 on, 0x2 device does not exist)
+
 Response indicates current state.
 
 #### Get timing
@@ -120,6 +123,7 @@ Response indicates current state.
    * Length: 8
    * Value:
      * u32: enable wait time in microseconds
+
 Response indicates wait time required after turning a device on before power is stable.
 
 #### Set power state
@@ -134,6 +138,7 @@ Response indicates wait time required after turning a device on before power is 
     * Value:
       * u32: device id
       * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
+
 Response indicates new state, with/without waiting for the power to become stable.
 
 ### Clocks
@@ -182,6 +187,7 @@ Unique clock IDs:
    * Value:
      * u32: clock id
      * u32: rate (in Hz)
+
 Next enable rate should be returned even if the clock is not running.
 
 #### Set clock rate
@@ -196,6 +202,7 @@ Next enable rate should be returned even if the clock is not running.
    * Value:
      * u32: clock id
      * u32: rate (in Hz)
+
 Next enable rate should be returned even if the clock is not running.
 
 ### Frame Buffer
@@ -210,6 +217,7 @@ Next enable rate should be returned even if the clock is not running.
    * Length: 4
    * Value:
      * u32: alignment in bytes
+
 The response may not be the same as the request so it must be checked.
 
 #### Get buffer
@@ -222,6 +230,7 @@ The response may not be the same as the request so it must be checked.
      * u32: buffer base address in bytes
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
+
 The allocated buffer may be larger than the usable size. The caller should not access beyond the usable size.
 
 #### Set buffer
@@ -238,6 +247,7 @@ The allocated buffer may be larger than the usable size. The caller should not a
      * u32: buffer base address in bytes
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
+
 The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the size. Setting the size to 0 deallocates it. May return the previous values or all zeros for unusupported.
 
 #### Get width
@@ -259,6 +269,7 @@ The response may not be the same as the request so it must be checked. If the ch
    * Length: 4
    * Value:
      * u32: width in pixels
+
 The response may not be the same as the request so it must be checked. May be the previous width or 0 for unusupported.
 
 #### Get height
@@ -280,6 +291,7 @@ The response may not be the same as the request so it must be checked. May be th
    * Length: 4
    * Value:
      * u32: height in pixels
+
 The response may not be the same as the request so it must be checked. May be the previous height or 0 for unusupported.
 
 #### Get depth
@@ -301,4 +313,5 @@ The response may not be the same as the request so it must be checked. May be th
    * Length: 4
    * Value:
      * u32: height in bits
+
 The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unusupported.
