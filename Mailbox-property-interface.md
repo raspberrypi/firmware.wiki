@@ -322,3 +322,31 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: state (0x0 BGR, 0x1 RGB)
 
 The response may not be the same as the request so it must be checked. 
+
+#### Get AlphaMode
+ * ID: 0x00040007
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
+                   0x1 Alpha channel reversed, 0 = fully transparent,
+                   0x2 Alpha channel ignored)
+
+#### Set AlphaMode
+ * ID: 0x00048007
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
+                   0x1 Alpha channel reversed, 0 = fully transparent,
+                   0x2 Alpha channel ignored)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 Alpha channel enabled,  0 = fully opaque,
+                   0x1 Alpha channel reversed, 0 = fully transparent,
+                   0x2 Alpha channel ignored)
+
+The response may not be the same as the request so it must be checked. 
