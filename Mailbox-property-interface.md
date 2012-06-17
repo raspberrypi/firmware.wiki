@@ -168,7 +168,7 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on)
+     * u32: state (0x0 off, 0x1 on, 0x2 clock does not exist)
 
 #### Set clock state
  * Tag: 0x00038001
@@ -176,12 +176,12 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (as above)
+     * u32: state (0x0 off, 0x1 on)
  * Response:
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (as above)
+     * u32: state (0x0 off, 0x1 on, 0x2 clock does not exist)
 
 #### Get clock rate
  * Tag: 0x00030002
@@ -195,7 +195,7 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
      * u32: clock id
      * u32: rate (in Hz)
 
-Next enable rate should be returned even if the clock is not running.
+Next enable rate should be returned even if the clock is not running. No tag is returned if the clock does not exist.
 
 #### Set clock rate
  * Tag: 0x00038002
@@ -210,7 +210,7 @@ Next enable rate should be returned even if the clock is not running.
      * u32: clock id
      * u32: rate (in Hz)
 
-Next enable rate should be returned even if the clock is not running.
+Next enable rate should be returned even if the clock is not running. No tag is returned if the clock does not exist.
 
 ### Frame Buffer
 All tags in the request are expected to be processed in one operation.
