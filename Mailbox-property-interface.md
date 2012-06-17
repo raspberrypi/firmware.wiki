@@ -89,8 +89,31 @@ Tag value is padded at the end to make it aligned to 32 bits.
    * Value:
      * u64: board serial
 
-### Config
+#### Get ARM memory
+ * Tag: 0x00010005
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: base address in bytes
+     * u32: size in bytes
 
+Future formats may specify multiple base+size combinations.
+
+#### Get VC memory
+ * Tag: 0x00010006
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: base address in bytes
+     * u32: size in bytes
+
+Future formats may specify multiple base+size combinations.
+
+### Config
 #### Get command line
  * Tag: 0x00050001
  * Request:
@@ -103,7 +126,6 @@ Tag value is padded at the end to make it aligned to 32 bits.
 Caller should not assume the string is null terminated.
 
 ### Shared resource management
-
 #### Get DMA channels
  * Tag: 0x00060001
  * Request:
