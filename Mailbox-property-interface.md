@@ -215,8 +215,8 @@ All tags in the request are expected to be processed in one operation.
 For example:
  1. The current values/defaults are loaded into a temporary struct
  2. The tags are used to overwrite some or all of the values
- 3. Validation occurs
- 4. The changes are applied and responses based on the requested tags are written to the buffer
+ 3. Validation of Test/Set tags occurs
+ 4. The Set changes are applied and responses based on the requested Get/Test/Set tags are written to the buffer
 
 #### Set buffer alignment
  * Tag: 0x00048001
@@ -236,30 +236,13 @@ The response may not be the same as the request so it must be checked.
  * Request:
    * Length: 0
  * Response:
-   * Length: 12
+   * Length: 8
    * Value:
-     * u32: buffer base address in bytes
-     * u32: buffer limit in bytes (usable)
-     * u32: buffer size in bytes (allocated)
+     * u32: frame buffer base address in bytes
+     * u32: frame buffer size in bytes
 
-The allocated buffer may be larger than the usable size. The caller should not access beyond the usable size.
-
-#### Set buffer
- * Tag: 0x00048002
- * Request:
-   * Length: 12
-   * Value:
-     * u32: buffer base in bytes (if 0, caller can support a new buffer base address)
-     * u32: buffer limit in bytes (usable)
-     * u32: buffer size in bytes (allocated)
- * Response:
-   * Length: 12
-   * Value:
-     * u32: buffer base address in bytes
-     * u32: buffer limit in bytes (usable)
-     * u32: buffer size in bytes (allocated)
-
-The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values (if already allocated) or all zeros for unsupported.
+If a get buffer tag is omitted when setting parameters, then no change occurs
+unless it can be accomodated without changing the buffer base or size.
 
 #### Get physical width/height
  * Tag: 0x00040003
