@@ -319,3 +319,25 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: depth in bits
 
 The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unsupported.
+
+#### Get pixel order
+ * ID: 0x00040006
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 BGR, 0x1 RGB)
+
+#### Set pixel order
+ * ID: 0x00048006
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 BGR, 0x1 RGB)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state (0x0 BGR, 0x1 RGB)
+
+The response may not be the same as the request so it must be checked. 
