@@ -251,6 +251,7 @@ Next supported enable rate should be returned even if the clock is not running. 
  * It is not valid to mix Get/Test/Set tags in the same operation and no tags will be returned.
  * If an allocate buffer tag is omitted when setting parameters, then no change occurs
 unless it can be accommodated without changing the buffer base or size.
+ * When an allocate buffer response is returned, the old buffer area (if the base or size has changed) is implicitly freed.
 
 For example:
  1. The current values/defaults are loaded into a temporary struct
