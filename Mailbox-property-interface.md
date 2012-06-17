@@ -6,6 +6,7 @@
 * Response may include unsolicited tags.
 * Response tag lengths may be longer than expected if additional information is provided in a future format.
   * Incompatible changes require a new tag.
+* Tags should be processed in order except where an interface requires multiple tags for a single operation (like the frame buffer).
 
 Mailbox messages:
  * The mailbox interface has 28 bits (MSB) available for the value and 4 bits (LSB) for the channel.
@@ -219,6 +220,8 @@ For example:
  2. The tags are used to overwrite some or all of the values
  3. Validation of Test/Set tags occurs
  4. The Set changes are applied and responses based on the requested Get/Test/Set tags are written to the buffer
+
+Duplicating the same tag in one request/response is prohibited. The expected result is either an error or implementation specified undefined behaviour (such as only using the last instance of the tag).
 
 #### Get buffer
  * Tag: 0x00040001
