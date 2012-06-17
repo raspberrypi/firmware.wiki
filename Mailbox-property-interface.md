@@ -113,6 +113,19 @@ Future formats may specify multiple base+size combinations.
 
 Future formats may specify multiple base+size combinations.
 
+#### Get clocks
+ * Tag: 0x00010007
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: variable (multiple of 8)
+   * Value:
+     * u32: parent clock id (0 for a root clock)
+     * u32: clock id
+     * (repeated)
+
+Returns all clocks that exist **in top down breadth first order**. Clocks that depend on another clock should be defined as children of that clock. Clocks that depend on no other clocks should have no parent.
+
 ### Config
 #### Get command line
  * Tag: 0x00050001
@@ -209,6 +222,7 @@ Response indicates new state, with/without waiting for the power to become stabl
 
 ### Clocks
 Unique clock IDs:
+ * 0x000000000: reserved
  * 0x000000001: EMMC
  * 0x000000002: UART
  * 0x000000003: ARM
