@@ -231,20 +231,9 @@ For example:
      * u32: frame buffer size in bytes
 
 If a get buffer tag is omitted when setting parameters, then no change occurs
-unless it can be accommodated without changing the buffer base or size. If the alignment is unsupported then the returned buffer base and size will be 0.
+unless it can be accommodated without changing the buffer base or size.
 
-#### Test buffer
- * Tag: 0x00044001
- * Request:
-   * Length: 4
-   * Value:
-     * u32: alignment in bytes
- * Response:
-   * Length: 4
-   * Value:
-     * u32: alignment in bytes
-
-Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+If the requested alignment is unsupported then the current base and size (which may be 0 if not allocated) is returned and no change occurs.
 
 #### Release buffer
  * Tag: 0x00048001
