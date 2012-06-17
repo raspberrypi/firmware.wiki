@@ -1,5 +1,6 @@
-* All u64/u32/u16 values are in host CPU endian order.
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
+* The buffer itself is 256-byte aligned as the lower bits are assumed to be 0x00.
+* All u64/u32/u16 values are in host CPU endian order.
 * Unknown tags are ignored (there won't be a matching tag in the response).
 * Response may include unsolicited tags.
 * Response tag lengths may be longer than expected if additional information is provided in a future format.
