@@ -284,6 +284,23 @@ If the requested alignment is unsupported then the current base and size (which 
 
 Releases and disables the frame buffer.
 
+#### Blank screen
+ * Tag: 0x00040002
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: state
+   * State:
+    * Bit 0: 0=off, 1=on
+    * Bits 1-31: reserved for future use (set to 0)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state
+   * State:
+    * Bit 0: 0=off, 1=on
+    * Bits 1-31: reserved for future use
+
 #### Get physical width/height
  * Tag: 0x00040003
  * Request:
