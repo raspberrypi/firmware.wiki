@@ -28,8 +28,9 @@ Buffer contents:
 
 Tag format:
  * u32: tag identifier
- * u32: length
+ * u32: length in bytes
  * u8...: value
+Tag value is padded at the end to make it aligned to 32 bits.
 
 ## Tags
 
