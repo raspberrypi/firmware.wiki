@@ -1,4 +1,5 @@
 * The response overwrites the request, suggested implementation is to build a response and then memcpy it.
+  * The callee is not allowed to return a different buffer address, this allows the caller to make independent asynchronous requests.
 * The buffer itself is 256-byte aligned as the lower bits are assumed to be 0x00.
 * All u64/u32/u16 values are in host CPU endian order.
 * Unknown tags are ignored (there won't be a matching tag in the response).
