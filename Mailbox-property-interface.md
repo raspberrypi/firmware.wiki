@@ -271,6 +271,21 @@ The response may not be the same as the request so it must be checked. If the ch
      * u32: width in pixels
      * u32: height in pixels
 
+#### Test physical width/height
+ * Tag: 0x00044003
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
 #### Set physical width/height
  * Tag: 0x00048003
  * Request:
@@ -296,6 +311,21 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: width in pixels
      * u32: height in pixels
 
+#### Test virtual width/height
+ * Tag: 0x00044004
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
 #### Set virtual width/height
  * Tag: 0x00048004
  * Request:
@@ -319,6 +349,21 @@ The response may not be the same as the request so it must be checked. May be th
    * Length: 4
    * Value:
      * u32: bits per pixel
+
+#### Test virtual depth
+ * Tag: 0x00044005
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: width in pixels
+     * u32: height in pixels
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
 #### Set depth
  * Tag: 0x00048005
@@ -344,6 +389,19 @@ The response may not be the same as the request so it must be checked. May be th
  * State:
    * 0x0: BGR
    * 0x1: RGB
+
+#### Test pixel order
+ * Tag: 0x00044006
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: state (as above)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: state (as above)
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
 #### Set pixel order
  * Tag: 0x00048006
@@ -371,6 +429,19 @@ The response may not be the same as the request so it must be checked.
        * 0x1: Alpha channel reversed (0 = fully transparent)
        * 0x2: Alpha channel ignored
 
+#### Test alpha mode
+ * Tag: 0x00044007
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: state (as above)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: state (as above)
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
 #### Set alpha mode
  * Tag: 0x00048007
  * Request:
@@ -392,6 +463,19 @@ The response may not be the same as the request so it must be checked.
    * Length: 4
    * Value:
      * u32: bytes per line
+
+#### Test pitch
+ * Tag: 0x00044008
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: bytes per line
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: bytes per line
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
 #### Set pitch
  * Tag: 0x00048008
@@ -415,6 +499,21 @@ The response may not be the same as the request so it must be checked. May be th
    * Value:
      * u32: X in pixels
      * u32: Y in pixels
+
+#### Test virtual offset
+ * Tag: 0x00044009
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: X in pixels
+     * u32: Y in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: X in pixels
+     * u32: Y in pixels
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
 #### Set virtual offset
  * Tag: 0x00048009
