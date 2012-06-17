@@ -254,49 +254,30 @@ The allocated buffer may be larger than the usable size. The caller should not a
 
 The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values or all zeros for unsupported.
 
-#### Get width
+#### Get width/height
  * Tag: 0x00040003
  * Request:
    * Length: 0
  * Response:
-   * Length: 4
+   * Length: 8
    * Value:
      * u32: width in pixels
+     * u32: height in pixels
 
-#### Set width
+#### Set width/height
  * Tag: 0x00048003
  * Request:
-   * Length: 4
+   * Length: 8
    * Value:
      * u32: width in pixels
+     * u32: height in pixels
  * Response:
-   * Length: 4
+   * Length: 8
    * Value:
      * u32: width in pixels
-
-The response may not be the same as the request so it must be checked. May be the previous width or 0 for unsupported.
-
-#### Get height
- * Tag: 0x00040004
- * Request:
-   * Length: 0
- * Response:
-   * Length: 4
-   * Value:
      * u32: height in pixels
 
-#### Set height
- * Tag: 0x00048004
- * Request:
-   * Length: 4
-   * Value:
-     * u32: height in pixels
- * Response:
-   * Length: 4
-   * Value:
-     * u32: height in pixels
-
-The response may not be the same as the request so it must be checked. May be the previous height or 0 for unsupported.
+The response may not be the same as the request so it must be checked. May be the previous width/height or 0 for unsupported.
 
 #### Get depth
  * Tag: 0x00040005
