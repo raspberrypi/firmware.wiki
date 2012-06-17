@@ -218,23 +218,12 @@ For example:
  3. Validation of Test/Set tags occurs
  4. The Set changes are applied and responses based on the requested Get/Test/Set tags are written to the buffer
 
-#### Set buffer alignment
- * Tag: 0x00048001
- * Request:
-   * Length: 4
-   * Value:
-     * u32: alignment in bytes
- * Response:
-   * Length: 4
-   * Value:
-     * u32: alignment in bytes
-
-The response may not be the same as the request so it must be checked.
-
 #### Get buffer
- * Tag: 0x00040002
+ * Tag: 0x00040001
  * Request:
-   * Length: 0
+   * Length: 4
+   * Value:
+     * u32: alignment in bytes
  * Response:
    * Length: 8
    * Value:
@@ -242,7 +231,29 @@ The response may not be the same as the request so it must be checked.
      * u32: frame buffer size in bytes
 
 If a get buffer tag is omitted when setting parameters, then no change occurs
-unless it can be accomodated without changing the buffer base or size.
+unless it can be accommodated without changing the buffer base or size. If the alignment is unsupported then the returned buffer base and size will be 0.
+
+#### Test buffer
+ * Tag: 0x00044001
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: alignment in bytes
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: alignment in bytes
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
+#### Release buffer
+ * Tag: 0x00048001
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 0
+
+Releases and disables the frame buffer.
 
 #### Get physical width/height
  * Tag: 0x00040003
@@ -333,7 +344,7 @@ The response may not be the same as the request so it must be checked. May be th
    * Value:
      * u32: bits per pixel
 
-#### Test virtual depth
+#### Test depth
  * Tag: 0x00044005
  * Request:
    * Length: 8
