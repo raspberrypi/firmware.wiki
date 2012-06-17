@@ -298,25 +298,3 @@ The response may not be the same as the request so it must be checked.
    * Value:
      * u32: height in bits
 The response may not be the same as the request so it must be checked.
-
-#### Get ignore alpha
- * ID: 0x00040006
- * Request:
-   * Length: 0
- * Response:
-   * Length: 1
-   * Value:
-     * u8: 0 = use alpha, 1 = ignore alpha
-The response may not be the same as the request so it must be checked.
-
-#### Set ignore alpha
- * ID: 0x00048006
- * Request:
-   * Length: 1
-   * Value:
-     * u8: 0 = use alpha, 1 = ignore alpha
- * Response:
-   * Length: 1
-   * Value:
-     * u8: 0 = use alpha, 1 = ignore alpha
-The response may not be the same as the request so it must be checked.
