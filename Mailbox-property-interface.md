@@ -196,7 +196,7 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
      * u32: clock id
      * u32: rate (in Hz)
 
-Next enable rate should be returned even if the clock is not running. No tag is returned if the clock does not exist.
+Next enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
 
 #### Set clock rate
  * Tag: 0x00038002
@@ -211,7 +211,7 @@ Next enable rate should be returned even if the clock is not running. No tag is 
      * u32: clock id
      * u32: rate (in Hz)
 
-Next enable rate should be returned even if the clock is not running. No tag is returned if the clock does not exist.
+Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
 
 ### Frame Buffer
 All tags in the request are expected to be processed in one operation.
