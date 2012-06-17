@@ -174,12 +174,12 @@ Unique clock IDs:
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on)
+     * u32: state (as above)
  * Response:
    * Length: 8
    * Value:
      * u32: clock id
-     * u32: state (0x0 off, 0x1 on)
+     * u32: state (as above)
 
 #### Get clock rate
  * Tag: 0x00030002
@@ -259,7 +259,7 @@ The allocated buffer may be larger than the usable size. The caller should not a
      * u32: buffer limit in bytes (usable)
      * u32: buffer size in bytes (allocated)
 
-The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values or all zeros for unsupported.
+The response may not be the same as the request so it must be checked. If the change is unsupported then the old values will be returned. It is possible to increase the buffer size without changing the width/height/depth, so that it can be preallocated before changing the limit. Setting the size to 0 deallocates it. May return the previous values (if already allocated) or all zeros for unsupported.
 
 #### Get physical width/height
  * Tag: 0x00040003
@@ -318,18 +318,18 @@ The response may not be the same as the request so it must be checked. May be th
  * Response:
    * Length: 4
    * Value:
-     * u32: depth in bits
+     * u32: bits per pixel
 
 #### Set depth
  * Tag: 0x00048005
  * Request:
    * Length: 4
    * Value:
-     * u32: depth in bits
+     * u32: bits per pixel
  * Response:
    * Length: 4
    * Value:
-     * u32: depth in bits
+     * u32: bits per pixel
 
 The response may not be the same as the request so it must be checked. May be the previous depth or 0 for unsupported.
 
@@ -340,22 +340,25 @@ The response may not be the same as the request so it must be checked. May be th
  * Response:
    * Length: 4
    * Value:
-     * u32: state (0x0 BGR, 0x1 RGB)
+     * u32: state
+ * State:
+   * 0x0: BGR
+   * 0x1: RGB
 
 #### Set pixel order
  * Tag: 0x00048006
  * Request:
    * Length: 4
    * Value:
-     * u32: state (0x0 BGR, 0x1 RGB)
+     * u32: state (as above)
  * Response:
    * Length: 4
    * Value:
-     * u32: state (0x0 BGR, 0x1 RGB)
+     * u32: state (as above)
 
 The response may not be the same as the request so it must be checked. 
 
-#### Get Alpha Mode
+#### Get alpha mode
  * Tag: 0x00040007
  * Request:
    * Length: 0
@@ -368,7 +371,7 @@ The response may not be the same as the request so it must be checked.
        * 0x1: Alpha channel reversed (0 = fully transparent)
        * 0x2: Alpha channel ignored
 
-#### Set Alpha Mode
+#### Set alpha mode
  * Tag: 0x00048007
  * Request:
    * Length: 4
@@ -379,4 +382,51 @@ The response may not be the same as the request so it must be checked.
    * Value:
      * u32: state (as above)
 
-The response may not be the same as the request so it must be checked. 
+The response may not be the same as the request so it must be checked.
+
+#### Get pitch
+ * Tag: 0x00040008
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: bytes per line
+
+#### Set pitch
+ * Tag: 0x00048008
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: bytes per line
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: bytes per line
+
+The response may not be the same as the request so it must be checked. May be the previous pitch or 0 for unsupported.
+
+#### Get virtual offset
+ * Tag: 0x00040009
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: X in pixels
+     * u32: Y in pixels
+
+#### Set virtual offset
+ * Tag: 0x00048009
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: X in pixels
+     * u32: Y in pixels
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: X in pixels
+     * u32: Y in pixels
+
+The response may not be the same as the request so it must be checked. May be the previous offset or 0 for unsupported.
