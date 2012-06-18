@@ -124,9 +124,11 @@ Future formats may specify multiple base+size combinations.
      * u32: clock id
      * (repeated)
 
-Returns all clocks that exist **in top down breadth first order**. Clocks that depend on another clock should be defined as children of that clock. Clocks that depend on no other clocks should have no parent.
+Returns all clocks that exist **in top down breadth first order**. Clocks that depend on another clock should be defined as children of that clock. Clocks that depend on no other clocks should have no parent. Clock IDs are as in the clock section below.
 
 (swarren: This clock message is much less well defined than the other clock message below. To be useful, you'd need to either return a clock name along with each clock so the caller knew what they all were, or pre-define the list of valid clock IDs as the other clock message does below)
+
+(lp0: I've now made it clear that the clock IDs are as below, which is why I reserved 0)
 
 ### Config
 #### Get command line
@@ -275,6 +277,8 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
      * Bits 2-31: reserved for future use
 
 (swarren: it doesn't seem to make sense for the request to have a "clock exists" bit, only the response)
+
+(lp0: the lack of a response makes it unclear if the tag itself was unsupported)
 
 #### Get clock rate
  * Tag: 0x00030002
