@@ -126,6 +126,8 @@ Future formats may specify multiple base+size combinations.
 
 Returns all clocks that exist **in top down breadth first order**. Clocks that depend on another clock should be defined as children of that clock. Clocks that depend on no other clocks should have no parent.
 
+(swarren: This clock message is much less well defined than the other clock message below. To be useful, you'd need to either return a clock name along with each clock so the caller knew what they all were, or pre-define the list of valid clock IDs as the other clock message does below)
+
 ### Config
 #### Get command line
  * Tag: 0x00050001
@@ -231,6 +233,8 @@ Unique clock IDs:
  * 0x000000006: H264
  * 0x000000007: ISP
 
+(swarren: I imagine there are more clocks than that; the clock message earlier returned clock parent information, and I doubt any of the clocks listed here are parents of each-other. At the very least I'd expect one more defined clock ID to represent the root crystal/PLL, and I'd expect there are a actually a variety of intermediate clocks between this and these peripherals).
+
 All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50/100MHz for EMMC, not the dividers applied using the peripheral.
 
 #### Get clock state
@@ -270,6 +274,8 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
      * Bit 1: 0=clock exists, 1=clock does not exist
      * Bits 2-31: reserved for future use
 
+(swarren: it doesn't seem to make sense for the request to have a "clock exists" bit, only the response)
+
 #### Get clock rate
  * Tag: 0x00030002
  * Request:
@@ -298,6 +304,8 @@ Next enable rate should be returned even if the clock is not running. A rate of 
      * u32: rate (in Hz)
 
 Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
+
+(swarren: As lp0 mentioned in the issue, min/max rates, and a list of valid parents would be useful response data from some message. Also, a set parent message might be useful if there are messages to get parenting information)
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
@@ -597,3 +605,5 @@ Response is the same as the request (or modified), to indicate if this configura
      * u32: Y in pixels
 
 The response may not be the same as the request so it must be checked. May be the previous offset or 0 for unsupported.
+
+(swarren: I agree that a single message for each of framebuffer get/test/set might be better - that way, the complete configuration is always available for test or set to operate on, although for test, the individual test messages might be useful alongside the overall configuration test message. What about multi-head; can both HDMI and TV out be active at once, or is there only 1 head? Are options like HDMI YUV vs. RGB, HDMI audio, HDMI EDID retrieval, HDMI reduced CE vs. PC RGB space, ... supported?)
