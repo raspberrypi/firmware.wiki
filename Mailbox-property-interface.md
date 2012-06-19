@@ -1,6 +1,6 @@
 * The response overwrites the request.
   * The callee is not allowed to return a different buffer address, this allows the caller to make independent asynchronous requests.
-* The buffer itself is 64-byte aligned as the lower 6 bits are assumed to be 0.
+* The buffer itself is 8-byte aligned as the lower 4 bits are assumed to be 0.
 * All u64/u32/u16 values are in host CPU endian order.
 * Unknown tags are ignored (the response bit will not be set).
 * Response may include unsolicited tags.
@@ -15,19 +15,19 @@ Mailbox messages:
    * Channel 8: Request from ARM for response by VC
    * Channel 9: Request from VC for response by ARM
 
- * Request message: 26 bits (MSB) buffer address, 2 bits (LSB) request code
-   * Request codes:
-     * 0x0: process request
-     * All other values reserved
-
- * Response message: 26 bits (MSB) buffer address, 2 bits (LSB) response code
-   * Response codes:
-     * 0x0: request successful
-     * 0x1: error parsing request buffer (partial response)
-     * All other values reserved
+ * Request message: 28 bits (MSB) buffer address
+ * Response message: 28 bits (MSB) buffer address
 
 Buffer contents:
- * u32: buffer size in bytes (including this header value, the end tag and padding)
+ * u32: buffer size in bytes (including the header values, the end tag and padding)
+ * u32: buffer request/response code
+   * Request codes:
+     * 0x00000000: process request
+     * All other values reserved
+   * Response codes:
+     * 0x80000000: request successful
+     * 0x80000001: error parsing request buffer (partial response)
+     * All other values reserved
  * u8...: sequence of concatenated tags
  * u32: 0x0 (end tag)
  * u8...: padding
