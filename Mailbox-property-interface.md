@@ -369,7 +369,7 @@ Releases and disables the frame buffer.
     * Bit 0: 0=off, 1=on
     * Bits 1-31: reserved for future use
 
-#### Get physical width/height
+#### Get physical (display) width/height
  * Tag: 0x00040003
  * Request:
    * Length: 0
@@ -379,7 +379,7 @@ Releases and disables the frame buffer.
      * u32: width in pixels
      * u32: height in pixels
 
-#### Test physical width/height
+#### Test physical (display) width/height
  * Tag: 0x00044003
  * Request:
    * Length: 8
@@ -394,7 +394,7 @@ Releases and disables the frame buffer.
 
 Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
-#### Set physical width/height
+#### Set physical (display) width/height
  * Tag: 0x00048003
  * Request:
    * Length: 8
@@ -409,7 +409,7 @@ Response is the same as the request (or modified), to indicate if this configura
 
 The response may not be the same as the request so it must be checked. May be the previous width/height or 0 for unsupported.
 
-#### Get virtual width/height
+#### Get virtual (buffer) width/height
  * Tag: 0x00040004
  * Request:
    * Length: 0
@@ -419,7 +419,7 @@ The response may not be the same as the request so it must be checked. May be th
      * u32: width in pixels
      * u32: height in pixels
 
-#### Test virtual width/height
+#### Test virtual (buffer) width/height
  * Tag: 0x00044004
  * Request:
    * Length: 8
@@ -434,7 +434,7 @@ The response may not be the same as the request so it must be checked. May be th
 
 Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
-#### Set virtual width/height
+#### Set virtual (buffer) width/height
  * Tag: 0x00048004
  * Request:
    * Length: 8
@@ -611,6 +611,56 @@ Response is the same as the request (or modified), to indicate if this configura
      * u32: Y in pixels
 
 The response may not be the same as the request so it must be checked. May be the previous offset or 0 for unsupported.
+
+#### Get overscan
+ * Tag: 0x0004000a
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 16
+   * Value:
+     * u32: top in pixels
+     * u32: bottom in pixels
+     * u32: left in pixels
+     * u32: right in pixels
+
+#### Test overscan
+ * Tag: 0x0004400a
+ * Request:
+   * Length: 16
+   * Value:
+     * u32: top in pixels
+     * u32: bottom in pixels
+     * u32: left in pixels
+     * u32: right in pixels
+ * Response:
+   * Length: 16
+   * Value:
+     * u32: top in pixels
+     * u32: bottom in pixels
+     * u32: left in pixels
+     * u32: right in pixels
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
+#### Set overscan
+ * Tag: 0x0004800a
+ * Request:
+   * Length: 16
+   * Value:
+     * u32: top in pixels
+     * u32: bottom in pixels
+     * u32: left in pixels
+     * u32: right in pixels
+ * Response:
+   * Length: 16
+   * Value:
+     * u32: top in pixels
+     * u32: bottom in pixels
+     * u32: left in pixels
+     * u32: right in pixels
+
+The response may not be the same as the request so it must be checked. May be the previous overscan or 0 for unsupported.
 
 (swarren: I agree that a single message for each of framebuffer get/test/set might be better - that way, the complete configuration is always available for test or set to operate on, although for test, the individual test messages might be useful alongside the overall configuration test message. What about multi-head; can both HDMI and TV out be active at once, or is there only 1 head? Are options like HDMI YUV vs. RGB, HDMI audio, HDMI EDID retrieval, HDMI reduced CE vs. PC RGB space, ... supported?)
 
