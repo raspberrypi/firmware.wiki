@@ -1,12 +1,13 @@
-* The response overwrites the request, suggested implementation is to build a response and then memcpy it.
+* The response overwrites the request.
   * The callee is not allowed to return a different buffer address, this allows the caller to make independent asynchronous requests.
-* The buffer itself is 256-byte aligned as the lower bits are assumed to be 0x00.
+* The buffer itself is 64-byte aligned as the lower 6 bits are assumed to be 0.
 * All u64/u32/u16 values are in host CPU endian order.
-* Unknown tags are ignored (there won't be a matching tag in the response).
+* Unknown tags are ignored (the response bit will not be set).
 * Response may include unsolicited tags.
 * Response tag lengths may be longer than expected if additional information is provided in a future format.
   * Incompatible changes require a new tag.
   * Tag length can be used to imply the version of the request/response.
+  * Response length may be longer than the buffer.
 * Tags should be processed in order except where an interface requires multiple tags for a single operation (like the frame buffer).
 
 Mailbox messages:
@@ -14,17 +15,15 @@ Mailbox messages:
    * Channel 8: Request from ARM for response by VC
    * Channel 9: Request from VC for response by ARM
 
- * Request message: 24 bits (MSB) buffer address, 4 bits (LSB) request code
+ * Request message: 26 bits (MSB) buffer address, 2 bits (LSB) request code
    * Request codes:
      * 0x0: process request
      * All other values reserved
 
- * Response message: 24 bits (MSB) buffer address, 4 bits (LSB) response code
+ * Response message: 26 bits (MSB) buffer address, 2 bits (LSB) response code
    * Response codes:
      * 0x0: request successful
-     * 0x1: unsupported request code or invalid buffer size (less than 8 bytes, which is the minimum for an empty response)
-     * 0x2: error parsing request buffer (partial response)
-     * 0x3: buffer too small for response (partial response)
+     * 0x1: error parsing request buffer (partial response)
      * All other values reserved
 
 Buffer contents:
@@ -35,10 +34,13 @@ Buffer contents:
 
 Tag format:
  * u32: tag identifier
- * u32: length in bytes
- * u8...: value
+ * u32: value buffer size in bytes
+ * u32: 1 bit (MSB) request/response indicator (0=request, 1=response), 31 bits (LSB) value length in bytes
+ * u8...: value buffer
 
 Tag value is padded at the end to make it aligned to 32 bits.
+
+The length specified may be longer than the buffer which means that the response has been truncated.
 
 ## Tags (ARM to VC)
 
