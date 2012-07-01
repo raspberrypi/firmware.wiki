@@ -674,7 +674,7 @@ The response may not be the same as the request so it must be checked. May be th
 #### Test palette
  * Tag: 0x0004400b
  * Request:
-   * Length: 12+
+   * Length: 12..1032
    * Value:
      * u32: offset: first palette index to set (0-255)
      * u32: length: number of palette entries to set (1-256)
@@ -690,7 +690,7 @@ Response is the same as the request (or modified), to indicate if this configura
  * Tag: 0x0004800b
  * Request:
  * Request:
-   * Length: 12+
+   * Length: 12..1032
    * Value:
      * u32: offset: first palette index to set (0-255)
      * u32: length: number of palette entries to set (1-256)
