@@ -218,9 +218,9 @@ Response indicates wait time required after turning a device on before power is 
    * Length: 8
    * Value:
      * u32: device id
-     * u32: state (0x0 failed, 0x1 ok, 0x2 device does not exist)
+     * u32: state
    * State:
-     * Bit 0: 0=off (failed), 1=on (ok)
+     * Bit 0: 0=off, 1=on
      * Bit 1: 0=device exists, 1=device does not exist
      * Bits 2-31: reserved for future use
 
