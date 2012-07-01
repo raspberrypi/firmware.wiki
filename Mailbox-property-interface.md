@@ -662,6 +662,46 @@ Response is the same as the request (or modified), to indicate if this configura
 
 The response may not be the same as the request so it must be checked. May be the previous overscan or 0 for unsupported.
 
+#### Get palette
+ * Tag: 0x0004000b
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 1024
+   * Value:
+     * u32...: RGBA palette values (index 0 to 255)
+
+#### Test palette
+ * Tag: 0x0004400b
+ * Request:
+   * Length: 12+
+   * Value:
+     * u32: offset: first palette index to set (0-255)
+     * u32: length: number of palette entries to set (1-256)
+     * u32...: RGBA palette values (offset to offset+length-1)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: 0=valid, 1=invalid
+
+Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
+
+#### Set palette
+ * Tag: 0x0004800b
+ * Request:
+ * Request:
+   * Length: 12+
+   * Value:
+     * u32: offset: first palette index to set (0-255)
+     * u32: length: number of palette entries to set (1-256)
+     * u32...: RGBA palette values (offset to offset+length-1)
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: 0=valid, 1=invalid
+
+The response may not be the same as the request so it must be checked. Palette changes should not be partially applied.
+
 (swarren: I agree that a single message for each of framebuffer get/test/set might be better - that way, the complete configuration is always available for test or set to operate on, although for test, the individual test messages might be useful alongside the overall configuration test message. What about multi-head; can both HDMI and TV out be active at once, or is there only 1 head? Are options like HDMI YUV vs. RGB, HDMI audio, HDMI EDID retrieval, HDMI reduced CE vs. PC RGB space, ... supported?)
 
 (lp0: having a single message does not imply that the complete configuration is always available - the caller may be using an older version that lacks additional information, and all these extra options would be more easily supported as separate values than adding to a single large struct)
