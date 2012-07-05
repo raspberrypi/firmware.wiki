@@ -1,6 +1,6 @@
 * The response overwrites the request.
   * The callee is not allowed to return a different buffer address, this allows the caller to make independent asynchronous requests.
-* The buffer itself is 8-byte aligned as the lower 4 bits are assumed to be 0.
+* The buffer itself is 16-byte aligned as the lower 4 bits of the address are assumed to be 0.
 * All u64/u32/u16 values are in host CPU endian order.
 * Unknown tags are ignored (the response bit will not be set).
 * Response may include unsolicited tags.
@@ -461,15 +461,13 @@ The response may not be the same as the request so it must be checked. May be th
 #### Test depth
  * Tag: 0x00044005
  * Request:
-   * Length: 8
+   * Length: 4
    * Value:
-     * u32: width in pixels
-     * u32: height in pixels
+     * u32: bits per pixel
  * Response:
-   * Length: 8
+   * Length: 4
    * Value:
-     * u32: width in pixels
-     * u32: height in pixels
+     * u32: bits per pixel
 
 Response is the same as the request (or modified), to indicate if this configuration is supported (in combination with all the other settings). Does not modify the current hardware or frame buffer state.
 
