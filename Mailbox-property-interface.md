@@ -1,22 +1,24 @@
 * The response overwrites the request.
   * The callee is not allowed to return a different buffer address, this allows the caller to make independent asynchronous requests.
-* The buffer itself is 16-byte aligned as the lower 4 bits of the address are assumed to be 0.
+* The buffer itself is 16-byte aligned as only the upper 28 bits of the address can be passed via the mailbox.
 * All u64/u32/u16 values are in host CPU endian order.
 * Unknown tags are ignored (the response bit will not be set).
 * Response may include unsolicited tags.
 * Response tag lengths may be longer than expected if additional information is provided in a future format.
-  * Incompatible changes require a new tag.
-  * Tag length can be used to imply the version of the request/response.
-  * Response length may be longer than the buffer.
+  * The response is truncated to the provided buffer length.
+  * Incompatible changes require a new tag so that where the buffer is the size required by a previous version the truncated part should be readable as per the previous version.
+  * Response length indicates the desired length even when it is longer than the buffer size filled.
+  * Tag value length can be used to infer the version of the request/response.
 * Tags should be processed in order except where an interface requires multiple tags for a single operation (like the frame buffer).
 
 Mailbox messages:
  * The mailbox interface has 28 bits (MSB) available for the value and 4 bits (LSB) for the channel.
+   * Request message: 28 bits (MSB) buffer address
+   * Response message: 28 bits (MSB) buffer address
+ * Channels 8 and 9 are used.
    * Channel 8: Request from ARM for response by VC
-   * Channel 9: Request from VC for response by ARM
+   * Channel 9: Request from VC for response by ARM (none currently defined)
 
- * Request message: 28 bits (MSB) buffer address
- * Response message: 28 bits (MSB) buffer address
 
 Buffer contents:
  * u32: buffer size in bytes (including the header values, the end tag and padding)
@@ -39,8 +41,6 @@ Tag format:
  * u8...: value buffer
 
 Tag value is padded at the end to make it aligned to 32 bits.
-
-The length specified may be longer than the buffer which means that the response has been truncated.
 
 ## Tags (ARM to VC)
 
@@ -499,11 +499,11 @@ The response may not be the same as the request so it must be checked. May be th
 #### Test pixel order
  * Tag: 0x00044006
  * Request:
-   * Length: 8
+   * Length: 4
    * Value:
      * u32: state (as above)
  * Response:
-   * Length: 8
+   * Length: 4
    * Value:
      * u32: state (as above)
 
