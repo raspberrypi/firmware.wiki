@@ -7,7 +7,7 @@ Mailboxes facilitate communication between the ARM and the VideoCore. This page 
 ### Mailbox details
 The following lists the currently defined mailboxes, with links to pages describing the format of the messages.
 
-0: Framebuffer access  
+0: [Framebuffer access](http://elinux.org/RPi_Framebuffer)  
 1:  
 2:  
 3:  
@@ -19,8 +19,8 @@ The following lists the currently defined mailboxes, with links to pages describ
 9: Property tag request (VC -> ARM)  
 
 ### Mailbox registers
-    Mailbox Description                       Read  Write  Status  Config
-       0    Framebuffer access                0x00  0x20    0x18    0x1C
+    Mailbox Description                       Peek  Read  Write  Status  Sender  Config
+       0    Framebuffer access                0x10  0x00  0x20    0x18    0x14    0x1C
        1
        2
        3
