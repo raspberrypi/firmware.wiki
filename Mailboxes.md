@@ -17,7 +17,7 @@ The following lists the currently defined mailbox channels, with links to pages 
 Mailbox 0 defines the following channels:
 
 0: Power management  
-1: [Framebuffer](http://elinux.org/RPi_Framebuffer)  
+1: [Framebuffer](Mailbox framebuffer interface)  
 2: Virtual UART  
 3: VCHIQ  
 4: LEDs  
