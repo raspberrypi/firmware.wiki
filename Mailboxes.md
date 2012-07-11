@@ -16,13 +16,13 @@ The following lists the currently defined mailbox channels, with links to pages 
 
 Mailbox 0 defines the following channels:
 
-0: [Framebuffer access](http://elinux.org/RPi_Framebuffer)  
-1:  
-2:  
-3:  
-4:  
-5:  
-6:  
+0: Power management  
+1: [Framebuffer](http://elinux.org/RPi_Framebuffer)  
+2: Virtual UART  
+3: VCHIQ  
+4: LEDs  
+5: Buttons  
+6: Touch screen  
 7:  
-8: [Property tag request (ARM -> VC)](Mailbox property interface)  
-9: Property tag request (VC -> ARM)  
+8: [Property tags (ARM -> VC)](Mailbox property interface)  
+9: Property tags (VC -> ARM)  
