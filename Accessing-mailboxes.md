@@ -21,6 +21,11 @@ To write to a mailbox
 
 1. Write the data (shifted into the upper 28 bits) combined with the channel (in the lower four bits) to the write register
 
+### Addresses as data
+When passing memory addresses as the data part of a mailbox message, the addresses should be bus addresses as seen from the VC. These vary depending on whether the L2 cache is enabled. If it is, physical memory is mapped to start at 0x40000000 by the VC MMU; if L2 caching is disabled, physical memory is mapped to start at 0xC0000000 by the VC MMU. Returned addresses (both in the mailbox and any written to the buffer you passed) will also be as mapped by the VC MMU.
+
+For example, if you have created a framebuffer description structure in memory (without having enabled the ARM MMU) at 0x00010000 and you have not changed config.txt to disable the L2 cache, to send it to channel 1 you would send 0x40010001 to the mailbox. Your structure would be updated to include a framebuffer address starting from 0x40000000 (e.g. 0x4D385000) and you would write to it using the corresponding ARM physical address (e.g. 0x0D385000).
+
 ### Memory barriers & Invalidating/flushing data cache
 Memory barriers or data cache invalidation/flushing may be required around mailbox accesses, details on this needs to be added to this page (or the page for the particular mailbox/channel that requires it) by someone who knows the details.
 
@@ -81,16 +86,16 @@ This code is untested and is written for clarity rather than brevity or efficien
 		WriteMemMappedReg(MAIL_BASE, WriteOffset, (data << 4) | channel);
 	}
 	
-	#define BUS_BASE (L2CACHE_ENABLED ? 0x40000000 : 0xC0000000)
+	#define MAPPED_REGISTERS_BASE 0x20000000
 	
 	template<class T>
 	static T ReadMemMappedReg(size_t BaseAddress, size_t Offset)
 	{
-		return *reinterpret_cast<const T *>(BUS_BASE + BaseAddress + Offset);
+		return *reinterpret_cast<const T *>(MAPPED_REGISTERS_BASE + BaseAddress + Offset);
 	}
 	
 	template<class T>
 	static void WriteMemMappedReg(size_t BaseAddress, size_t Offset, T Data)
 	{
-		*reinterpret_cast<T *>(BUS_BASE + BaseAddress + Offset) = Data;
+		*reinterpret_cast<T *>(MAPPED_REGISTERS_BASE + BaseAddress + Offset) = Data;
 	}
