@@ -21,8 +21,26 @@ To write to a mailbox
 
 1. Write the data (shifted into the upper 28 bits) combined with the channel (in the lower four bits) to the write register
 
-### Memory barriers
-Memory barriers may be required around mailbox accesses, details on these should be added to this page (or the page for the particular mailbox/channel that requires them) by someone who knows the details.
+### Memory barriers & Invalidating/flushing data cache
+Memory barriers or data cache invalidation/flushing may be required around mailbox accesses, details on this needs to be added to this page (or the page for the particular mailbox/channel that requires it) by someone who knows the details.
+
+The following instructions are taken from http://infocenter.arm.com/help/topic/com.arm.doc.ddi0360f/I1014942.html. Any unneeded register can be used in the following example instead of r3.
+
+	mov r3, #0						# The read register Should Be Zero before the call
+	mcr p15, 0, r3, C7, C6, 0		# Invalidate Entire Data Cache
+	mcr p15, 0, r3, c7, c10, 0		# Clean Entire Data Cache
+	mcr p15, 0, r3, c7, c14, 0		# Clean and Invalidate Entire Data Cache
+	mcr p15, 0, r3, c7, c10, 4		# Data Synchronization Barrier
+	mcr p15, 0, r3, c7, c10, 5		# Data Memory Barrier
+
+The following procedure is used sometimes around physical device accesses.
+
+	MemoryBarrier:
+		mcr p15, 0, r3, c7, c5, 0	# Invalidate instruction cache
+		mcr p15, 0, r3, c7, c5, 6	# Invalidate BTB
+		mcr p15, 0, r3, c7, c10, 4	# Drain write buffer
+		mcr p15, 0, r3, c7, c5, 4	# Prefetch flush
+		mov pc, lr					# Return
 
 ### Sample code
 This code is untested and is written for clarity rather than brevity or efficiency, but is provided for convenience.
@@ -63,14 +81,16 @@ This code is untested and is written for clarity rather than brevity or efficien
 		WriteMemMappedReg(MAIL_BASE, WriteOffset, (data << 4) | channel);
 	}
 	
+	#define BUS_BASE (L2CACHE_ENABLED ? 0x40000000 : 0xC0000000)
+	
 	template<class T>
 	static T ReadMemMappedReg(size_t BaseAddress, size_t Offset)
 	{
-		return *reinterpret_cast<const T *>(0x20000000 + BaseAddress + Offset);
+		return *reinterpret_cast<const T *>(BUS_BASE + BaseAddress + Offset);
 	}
 	
 	template<class T>
 	static void WriteMemMappedReg(size_t BaseAddress, size_t Offset, T Data)
 	{
-		*reinterpret_cast<T *>(0x20000000 + BaseAddress + Offset) = Data;
+		*reinterpret_cast<T *>(BUS_BASE + BaseAddress + Offset) = Data;
 	}
