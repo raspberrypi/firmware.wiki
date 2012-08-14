@@ -309,9 +309,48 @@ Next enable rate should be returned even if the clock is not running. A rate of 
      * u32: clock id
      * u32: rate (in Hz)
 
-Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
+Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist. The clock rate may be clamped to the supported range.
 
 (swarren: As lp0 mentioned in the issue, min/max rates, and a list of valid parents would be useful response data from some message. Also, a set parent message might be useful if there are messages to get parenting information)
+
+#### Get voltage
+
+Unique voltage IDs:
+ * 0x000000000: reserved
+ * 0x000000001: Core
+ * 0x000000002: SDRAM_C
+ * 0x000000003: SDRAM_P
+ * 0x000000004: SDRAM_I
+
+ * Tag: 0x00030003
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: voltage id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: voltage id
+     * u32: value (offset from 1.2V in units of 0.025V)
+
+The voltage value may be clamped to the supported range.
+A voltage id of zero returned means id was not valid.
+
+#### Set voltage
+ * Tag: 0x00038003
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: voltage id
+     * u32: value (offset from 1.2V in units of 0.025V)
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: voltage id
+     * u32: value (offset from 1.2V in units of 0.025V)
+
+The voltage value may be clamped to the supported range.
+A voltage id of zero returned means id was not valid.
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
