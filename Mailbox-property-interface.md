@@ -334,7 +334,7 @@ Unique voltage IDs:
      * u32: value (offset from 1.2V in units of 0.025V)
 
 The voltage value may be clamped to the supported range.
-A voltage id of zero returned means id was not valid.
+A value of 0x80000000 means the id was not valid.
 
 #### Set voltage
  * Tag: 0x00038003
@@ -350,7 +350,7 @@ A voltage id of zero returned means id was not valid.
      * u32: value (offset from 1.2V in units of 0.025V)
 
 The voltage value may be clamped to the supported range.
-A voltage id of zero returned means id was not valid.
+A value of 0x80000000 means the id was not valid.
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
