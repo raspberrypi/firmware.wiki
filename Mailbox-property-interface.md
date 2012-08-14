@@ -313,8 +313,7 @@ Next supported enable rate should be returned even if the clock is not running. 
 
 (swarren: As lp0 mentioned in the issue, min/max rates, and a list of valid parents would be useful response data from some message. Also, a set parent message might be useful if there are messages to get parenting information)
 
-#### Get voltage
-
+### Voltage
 Unique voltage IDs:
  * 0x000000000: reserved
  * 0x000000001: Core
@@ -322,6 +321,7 @@ Unique voltage IDs:
  * 0x000000003: SDRAM_P
  * 0x000000004: SDRAM_I
 
+#### Get voltage
  * Tag: 0x00030003
  * Request:
    * Length: 4
