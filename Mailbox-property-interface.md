@@ -313,6 +313,20 @@ Next supported enable rate should be returned even if the clock is not running. 
 
 (swarren: As lp0 mentioned in the issue, min/max rates, and a list of valid parents would be useful response data from some message. Also, a set parent message might be useful if there are messages to get parenting information)
 
+#### Get max clock rate
+ * Tag: 0x00030002
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: clock id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+
+Return the maximum supported clock rate for the given clock. Clocks should not be set higher than this. 
+
 ### Voltage
 Unique voltage IDs:
  * 0x000000000: reserved
@@ -351,6 +365,20 @@ A value of 0x80000000 means the id was not valid.
 
 The voltage value may be clamped to the supported range.
 A value of 0x80000000 means the id was not valid.
+
+#### Get max voltage
+ * Tag: 0x00030005
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: voltage id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: voltage id
+     * u32: value (offset from 1.2V in units of 0.025V)
+
+Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this. 
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
