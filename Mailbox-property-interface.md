@@ -237,8 +237,8 @@ Unique clock IDs:
  * 0x000000006: H264
  * 0x000000007: ISP
  * 0x000000008: SDRAM
- * 0x000000009: CLOCK_PIXEL
- * 0x00000000a: CLOCK_PWM
+ * 0x000000009: PIXEL
+ * 0x00000000a: PWM
 
 (swarren: I imagine there are more clocks than that; the clock message earlier returned clock parent information, and I doubt any of the clocks listed here are parents of each-other. At the very least I'd expect one more defined clock ID to represent the root crystal/PLL, and I'd expect there are a actually a variety of intermediate clocks between this and these peripherals).
 
