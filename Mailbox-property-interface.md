@@ -383,6 +383,20 @@ A value of 0x80000000 means the id was not valid.
 
 Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this. 
 
+#### Get temperature
+ * Tag: 0x00030006
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: temperature id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: temperature id
+     * u32: value
+
+Return the temperature of the SoC in degrees C. id should be zero.
+
 ### Frame Buffer
  * All tags in the request are processed in one operation.
  * It is not valid to mix Test tags with Get/Set tags in the same operation and no tags will be returned.
