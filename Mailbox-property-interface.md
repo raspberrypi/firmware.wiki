@@ -330,6 +330,20 @@ Next supported enable rate should be returned even if the clock is not running. 
 
 Return the maximum supported clock rate for the given clock. Clocks should not be set higher than this. 
 
+#### Get min clock rate
+ * Tag: 0x00030007
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: clock id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+
+Return the minimum supported clock rate for the given clock. This may be used when idle.
+
 ### Voltage
 Unique voltage IDs:
  * 0x000000000: reserved
@@ -382,6 +396,20 @@ A value of 0x80000000 means the id was not valid.
      * u32: value (offset from 1.2V in units of 0.025V)
 
 Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this. 
+
+#### Get min voltage
+ * Tag: 0x00030008
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: voltage id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: voltage id
+     * u32: value (offset from 1.2V in units of 0.025V)
+
+Return the minimum supported voltage rate for the given id. This may be used when idle. 
 
 #### Get temperature
  * Tag: 0x00030006
