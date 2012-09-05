@@ -344,6 +344,37 @@ Return the maximum supported clock rate for the given clock. Clocks should not b
 
 Return the minimum supported clock rate for the given clock. This may be used when idle.
 
+#### Get turbo
+ * Tag: 0x00030009
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: id
+     * u32: level
+
+Get the turbo state for index id. id should be 0. level will be zero for non-turbo and one for turbo.
+
+#### Set turbo
+ * Tag: 0x00038009
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: id
+     * u32: level
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: id
+     * u32: level
+
+Set the turbo state for index id. id should be zero. level will be zero for non-turbo and one for turbo.
+This will cause GPU clocks to be set to maximum when enabled and minimum when disabled.
+
+
 ### Voltage
 Unique voltage IDs:
  * 0x000000000: reserved
