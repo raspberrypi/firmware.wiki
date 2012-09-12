@@ -456,6 +456,21 @@ Return the minimum supported voltage rate for the given id. This may be used whe
 
 Return the temperature of the SoC in degrees C. id should be zero.
 
+#### Get max temperature
+ * Tag: 0x0003000A
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: temperature id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: temperature id
+     * u32: value
+
+Return the maximum safe temperature of the SoC in degrees C. id should be zero.
+Overclock may be disabled above this temperature.
+
 ### Frame Buffer
  * All tags in the request are processed in one operation.
  * It is not valid to mix Test tags with Get/Set tags in the same operation and no tags will be returned.
