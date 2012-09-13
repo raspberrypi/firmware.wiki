@@ -454,7 +454,7 @@ Return the minimum supported voltage rate for the given id. This may be used whe
      * u32: temperature id
      * u32: value
 
-Return the temperature of the SoC in degrees C. id should be zero.
+Return the temperature of the SoC in thousandths of a degree C. id should be zero.
 
 #### Get max temperature
  * Tag: 0x0003000A
@@ -468,7 +468,7 @@ Return the temperature of the SoC in degrees C. id should be zero.
      * u32: temperature id
      * u32: value
 
-Return the maximum safe temperature of the SoC in degrees C. id should be zero.
+Return the maximum safe temperature of the SoC in thousandths of a degree C. id should be zero.
 Overclock may be disabled above this temperature.
 
 ### Frame Buffer
