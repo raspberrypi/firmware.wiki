@@ -528,7 +528,6 @@ Releases and disables the frame buffer.
     * Bits 1-31: reserved for future use
 
 #### Get physical (display) width/height
-Note that the "physical (display)" size is the size of the allocated buffer in memory, not the resolution of the video signal sent to the display device.
  * Tag: 0x00040003
  * Request:
    * Length: 0
@@ -569,7 +568,6 @@ Response is the same as the request (or modified), to indicate if this configura
 The response may not be the same as the request so it must be checked. May be the previous width/height or 0 for unsupported.
 
 #### Get virtual (buffer) width/height
-Note that the "virtual (buffer)" size is the portion of buffer that is sent to the display device, not the resolution the buffer itself. This may be smaller than the allocated buffer size in order to implement panning.
  * Tag: 0x00040004
  * Request:
    * Length: 0
