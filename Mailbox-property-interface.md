@@ -374,7 +374,6 @@ Get the turbo state for index id. id should be 0. level will be zero for non-tur
 Set the turbo state for index id. id should be zero. level will be zero for non-turbo and one for turbo.
 This will cause GPU clocks to be set to maximum when enabled and minimum when disabled.
 
-
 ### Voltage
 Unique voltage IDs:
  * 0x000000000: reserved
@@ -470,6 +469,103 @@ Return the temperature of the SoC in thousandths of a degree C. id should be zer
 
 Return the maximum safe temperature of the SoC in thousandths of a degree C. id should be zero.
 Overclock may be disabled above this temperature.
+
+#### Allocate Memory
+ * Tag: 0x0003000C
+ * Request:
+   * Length: 12
+   * Value:
+     * u32: size
+     * u32: alignment
+     * u32: flags
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: handle
+
+Allocates contiguous memory on the GPU. size and alignment are in bytes. flags contain:
+   MEM_FLAG_DISCARDABLE = 1 << 0, /* can be resized to 0 at any time. Use for cached data */
+   MEM_FLAG_NORMAL = 0 << 2, /* normal allocating alias. Don't use from ARM */
+   MEM_FLAG_DIRECT = 1 << 2, /* 0xC alias uncached */
+   MEM_FLAG_COHERENT = 2 << 2, /* 0x8 alias. Non-allocating in L2 but coherent */
+   MEM_FLAG_L1_NONALLOCATING = (MEM_FLAG_DIRECT | MEM_FLAG_COHERENT), /* Allocating in L2 */
+   MEM_FLAG_ZERO = 1 << 4,  /* initialise buffer to all zeros */
+   MEM_FLAG_NO_INIT = 1 << 5, /* don't initialise (default is initialise to all ones */
+   MEM_FLAG_HINT_PERMALOCK = 1 << 6, /* Likely to be locked for long periods of time. */
+
+#### Lock memory
+ * Tag: 0x0003000D
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: handle
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: bus address
+
+Lock buffer in place, and return a bus address. Must be done before memory can be accessed
+
+#### Unlock memory
+ * Tag: 0x0003000E
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: handle
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: status
+
+Unlock buffer. It retains contents, but may move. Needs to be locked before next use.
+status=0 is success.
+
+#### Release Memory
+ * Tag: 0x0003000F
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: handle
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: status
+
+Free the memory buffer. status=0 is success.
+
+#### Execute Code
+ * Tag: 0x00030010
+ * Request:
+   * Length: 28
+   * Value:
+     * u32: function pointer
+     * u32: r0
+     * u32: r1
+     * u32: r2
+     * u32: r3
+     * u32: r4
+     * u32: r5
+ * Response:
+   * Length: 4
+   * Value:
+     * u32: r0
+
+Calls the function at given (bus) address and with arguments given. E.g.
+r0 = fn(r0, r1, r2, r3, r4, r5);
+It blocks until call completes.
+
+#### Get max temperature
+ * Tag: 0x0003000A
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: temperature id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: temperature id
+     * u32: value
+
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
