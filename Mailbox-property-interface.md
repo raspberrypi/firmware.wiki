@@ -553,7 +553,8 @@ Free the memory buffer. status=0 is success.
 
 Calls the function at given (bus) address and with arguments given. E.g.
 r0 = fn(r0, r1, r2, r3, r4, r5);
-It blocks until call completes.
+It blocks until call completes. The (GPU) instruction cache is implicitly flushed.
+Setting the lsb of function pointer address will suppress the instruction cache flush if you know the buffer hasn't changed since last execution.
 
 #### Get max temperature
  * Tag: 0x0003000A
