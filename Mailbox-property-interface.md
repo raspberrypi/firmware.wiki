@@ -568,6 +568,21 @@ Setting the lsb of function pointer address will suppress the instruction cache 
      * u32: temperature id
      * u32: value
 
+#### Get EDID block
+ * Tag: 0x00030020
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: block number
+ * Response:
+   * Length: 136
+   * Value:
+     * u32: block number
+     * u32: status
+     * 128 bytes: EDID block
+
+This reads the specificed EDID block from attached HDMI/DVI device. 
+There will always be at least one block of 128 bytes, but there may be additional blocks. You should keep requesting blocks (starting from 0) until the status returned is non-zero.
 
 ### Frame Buffer
  * All tags in the request are processed in one operation.
