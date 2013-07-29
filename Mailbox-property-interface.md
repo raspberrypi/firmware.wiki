@@ -556,18 +556,6 @@ r0 = fn(r0, r1, r2, r3, r4, r5);
 It blocks until call completes. The (GPU) instruction cache is implicitly flushed.
 Setting the lsb of function pointer address will suppress the instruction cache flush if you know the buffer hasn't changed since last execution.
 
-#### Get max temperature
- * Tag: 0x0003000A
- * Request:
-   * Length: 4
-   * Value:
-     * u32: temperature id
- * Response:
-   * Length: 8
-   * Value:
-     * u32: temperature id
-     * u32: value
-
 #### Get EDID block
  * Tag: 0x00030020
  * Request:
