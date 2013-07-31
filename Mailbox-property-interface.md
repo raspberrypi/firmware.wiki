@@ -159,7 +159,7 @@ Caller should not assume the string is null terminated.
 
 Caller assumes that the VC has enabled all the usable DMA channels.
 
-### Power 
+### Power
 Unique device IDs:
  * 0x00000000: SD Card
  * 0x00000001: UART0
@@ -328,7 +328,7 @@ Next supported enable rate should be returned even if the clock is not running. 
      * u32: clock id
      * u32: rate (in Hz)
 
-Return the maximum supported clock rate for the given clock. Clocks should not be set higher than this. 
+Return the maximum supported clock rate for the given clock. Clocks should not be set higher than this.
 
 #### Get min clock rate
  * Tag: 0x00030007
@@ -425,7 +425,7 @@ A value of 0x80000000 means the id was not valid.
      * u32: voltage id
      * u32: value (offset from 1.2V in units of 0.025V)
 
-Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this. 
+Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this.
 
 #### Get min voltage
  * Tag: 0x00030008
@@ -439,7 +439,7 @@ Return the maximum supported voltage rate for the given id. Voltages should not 
      * u32: voltage id
      * u32: value (offset from 1.2V in units of 0.025V)
 
-Return the minimum supported voltage rate for the given id. This may be used when idle. 
+Return the minimum supported voltage rate for the given id. This may be used when idle.
 
 #### Get temperature
  * Tag: 0x00030006
@@ -456,7 +456,7 @@ Return the minimum supported voltage rate for the given id. This may be used whe
 Return the temperature of the SoC in thousandths of a degree C. id should be zero.
 
 #### Get max temperature
- * Tag: 0x0003000A
+ * Tag: 0x0003000a
  * Request:
    * Length: 4
    * Value:
@@ -471,7 +471,7 @@ Return the maximum safe temperature of the SoC in thousandths of a degree C. id 
 Overclock may be disabled above this temperature.
 
 #### Allocate Memory
- * Tag: 0x0003000C
+ * Tag: 0x0003000c
  * Request:
    * Length: 12
    * Value:
@@ -495,7 +495,7 @@ MEM_FLAG_NO_INIT = 1 << 5, /* don't initialise (default is initialise to all one
 MEM_FLAG_HINT_PERMALOCK = 1 << 6, /* Likely to be locked for long periods of time. */
 ```
 #### Lock memory
- * Tag: 0x0003000D
+ * Tag: 0x0003000d
  * Request:
    * Length: 4
    * Value:
@@ -508,7 +508,7 @@ MEM_FLAG_HINT_PERMALOCK = 1 << 6, /* Likely to be locked for long periods of tim
 Lock buffer in place, and return a bus address. Must be done before memory can be accessed
 
 #### Unlock memory
- * Tag: 0x0003000E
+ * Tag: 0x0003000e
  * Request:
    * Length: 4
    * Value:
@@ -522,7 +522,7 @@ Unlock buffer. It retains contents, but may move. Needs to be locked before next
 status=0 is success.
 
 #### Release Memory
- * Tag: 0x0003000F
+ * Tag: 0x0003000f
  * Request:
    * Length: 4
    * Value:
@@ -569,7 +569,7 @@ Setting the lsb of function pointer address will suppress the instruction cache 
      * u32: status
      * 128 bytes: EDID block
 
-This reads the specificed EDID block from attached HDMI/DVI device. 
+This reads the specificed EDID block from attached HDMI/DVI device.
 There will always be at least one block of 128 bytes, but there may be additional blocks. You should keep requesting blocks (starting from 0) until the status returned is non-zero.
 
 ### Frame Buffer
@@ -781,7 +781,7 @@ Response is the same as the request (or modified), to indicate if this configura
    * Value:
      * u32: state (as above)
 
-The response may not be the same as the request so it must be checked. 
+The response may not be the same as the request so it must be checked.
 
 #### Get alpha mode
  * Tag: 0x00040007
@@ -947,7 +947,6 @@ Response is the same as the request (or modified), to indicate if this configura
 
 #### Set palette
  * Tag: 0x0004800b
- * Request:
  * Request:
    * Length: 24..1032
    * Value:
