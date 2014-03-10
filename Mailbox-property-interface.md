@@ -556,6 +556,21 @@ r0 = fn(r0, r1, r2, r3, r4, r5);
 It blocks until call completes. The (GPU) instruction cache is implicitly flushed.
 Setting the lsb of function pointer address will suppress the instruction cache flush if you know the buffer hasn't changed since last execution.
 
+#### Get Dispmanx Resouce mem handle
+ * Tag: 0x00030014
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: dispmanx resource handle
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: 0 is successful
+     * u32: mem handle for resource
+
+Gets the mem_handle associated with a created dispmanx resource.
+This can be locked and the memory directly written from the arm to avoid having to copy the image data to GPU.
+
 #### Get EDID block
  * Tag: 0x00030020
  * Request:
