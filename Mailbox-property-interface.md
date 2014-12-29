@@ -302,10 +302,11 @@ Next enable rate should be returned even if the clock is not running. A rate of 
 #### Set clock rate
  * Tag: 0x00038002
  * Request:
-   * Length: 8
+   * Length: 12
    * Value:
      * u32: clock id
      * u32: rate (in Hz)
+     * u32: skip setting turbo
  * Response:
    * Length: 8
    * Value:
@@ -313,6 +314,8 @@ Next enable rate should be returned even if the clock is not running. A rate of 
      * u32: rate (in Hz)
 
 Next supported enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist. The clock rate may be clamped to the supported range.
+
+By default when setting arm freq above default, other turbo settings will be enabled (e.g. voltage, sdram and gpu frequencies). You can disable this effect by setting "skip setting turbo" to 1.
 
 (swarren: As lp0 mentioned in the issue, min/max rates, and a list of valid parents would be useful response data from some message. Also, a set parent message might be useful if there are messages to get parenting information)
 
