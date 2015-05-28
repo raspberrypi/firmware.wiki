@@ -62,7 +62,7 @@ This code is untested and is written for clarity rather than brevity or efficien
 		// Loop until we receive something from the requested channel
 		for (;;)
 		{
-			while ((ReadMemMappedReg<uint32>(MAIL_BASE, StatusOffset) & MAIL_EMPTY) != 0)
+			while ((ReadMemMappedReg<uint32>(MAIL_BASE, ReadStatusOffset) & MAIL_EMPTY) != 0)
 			{
 				// Wait for data
 			}
@@ -78,7 +78,7 @@ This code is untested and is written for clarity rather than brevity or efficien
 
 	void WriteMailbox(byte channel, uint32 data)
 	{
-		while ((ReadMemMappedReg<uint32>(MAIL_BASE, StatusOffset) & MAIL_FULL) != 0)
+		while ((ReadMemMappedReg<uint32>(MAIL_BASE, WriteStatusOffset) & MAIL_FULL) != 0)
 		{
 			// Wait for space
 		}
