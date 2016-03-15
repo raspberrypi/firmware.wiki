@@ -979,7 +979,7 @@ Response is the same as the request (or modified), to indicate if this configura
 The response may not be the same as the request so it must be checked. Palette changes should not be partially applied.
 
 #### Set Cursor Info
- * Tag: 0x00008011
+ * Tag: 0x00008010
  * Request:
    * Length: 24
    * Value:
@@ -998,7 +998,7 @@ Format is 32bpp (ARGB).
 Width and height should be >= 16 and (width * height) <= 64.
 
 #### Set Cursor State
- * Tag: 0x00008010
+ * Tag: 0x00008011
  * Request:
    * Length: 16
    * Value:
