@@ -19,7 +19,6 @@ Mailbox messages:
    * Channel 8: Request from ARM for response by VC
    * Channel 9: Request from VC for response by ARM (none currently defined)
 
-
 Buffer contents:
  * u32: buffer size in bytes (including the header values, the end tag and padding)
  * u32: buffer request/response code
@@ -37,10 +36,15 @@ Buffer contents:
 Tag format:
  * u32: tag identifier
  * u32: value buffer size in bytes
- * u32: 1 bit (MSB) request/response indicator (0=request, 1=response), 31 bits (LSB) value length in bytes
+ * u32:
+   * Request codes:
+     * b31 clear: request
+     * b30-b0: reserved
+   * Response codes:
+     * b31 set: response
+     * b30-b0: value length in bytes
  * u8...: value buffer
-
-Tag value is padded at the end to make it aligned to 32 bits.
+ * u8...: padding to align the tag to 32 bits.
 
 ## Tags (ARM to VC)
 
