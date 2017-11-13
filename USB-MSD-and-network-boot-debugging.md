@@ -1,6 +1,8 @@
 # Introduction
 The bootcode.bin does have some debug output available which can be used to debug the various boot modes.  Specifically the two boot modes that have significant debug in are USB mass storage and network booting.
 
+Click [bootcode.bin](https://github.com/raspberrypi/firmware/files/1466884/bootcode.bin.gz), for the latest build of the second stage with latest debug...
+
 ## Connecting the UART serial connection
 To do this I would suggest using a simple three wire serial dongle such as the [Adafruit USB serial dongle](https://www.adafruit.com/product/954) although it is also simple enough to do with a second Raspberry Pi.  Just use pins 6, 8 and 10 on the GPIO connector.
 
