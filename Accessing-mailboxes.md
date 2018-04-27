@@ -31,7 +31,7 @@ Memory barriers or data cache invalidation/flushing may be required around mailb
 
 The following instructions are taken from http://infocenter.arm.com/help/topic/com.arm.doc.ddi0360f/I1014942.html. Any unneeded register can be used in the following example instead of r3.
 
-	mov r3, #0						# The read register Should Be Zero before the call
+	mov r3, #0				# The read register Should Be Zero before the call
 	mcr p15, 0, r3, C7, C6, 0		# Invalidate Entire Data Cache
 	mcr p15, 0, r3, c7, c10, 0		# Clean Entire Data Cache
 	mcr p15, 0, r3, c7, c14, 0		# Clean and Invalidate Entire Data Cache
