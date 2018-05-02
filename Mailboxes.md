@@ -20,6 +20,6 @@ Mailbox 0 defines the following channels:
 ### Mailbox registers
 The following table shows the register offsets for the different mailboxes. For a description of the procedure for using these registers to access a mailbox, see [here](Accessing-mailboxes).
 
-    Mailbox Peek  Read/Write  Status  Sender  Config
-       0    0x10  0x00        0x18    0x14    0x1c
-       1    0x30  0x20        0x38    0x34    0x3c
+    Mailbox Read/Write Peek  Status  Sender  Config
+       0    0x00       0x10  0x18    0x14    0x1c
+       1    0x20       0x30  0x38    0x34    0x3c
