@@ -1,3 +1,6 @@
+# NOTE: This particular Mailbox call is deprecated, and not guaranteed to work as expected.
+
+
 Channel 1 of mailbox 0 is used.
 
 Mailbox messages:
