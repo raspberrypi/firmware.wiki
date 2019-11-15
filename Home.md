@@ -2,7 +2,7 @@
 
 This Wiki covers the firmware used on the Video GPU used in all Raspberry Pi models.
 
-Note that the firmware for the Videocore is closed source, so there is no source code for it available in this repository.
+Note that the firmware for the Videocore is closed source, so there is no source code for it available in this repository. The Code section contains precompiled binaries only.
 
 ### Overview
 This wiki describes the interface to the Raspberry Pi firmware from the point of view of a developer working on kernel (or "bare metal") code running on the ARM.
