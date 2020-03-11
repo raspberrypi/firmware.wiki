@@ -243,7 +243,10 @@ Unique clock IDs:
  * 0x000000008: SDRAM
  * 0x000000009: PIXEL
  * 0x00000000a: PWM
+ * 0x00000000b: HEVC
  * 0x00000000c: EMMC2
+ * 0x00000000d: M2MC
+ * 0x00000000e: PIXEL_BVB
 
 (swarren: I imagine there are more clocks than that; the clock message earlier returned clock parent information, and I doubt any of the clocks listed here are parents of each-other. At the very least I'd expect one more defined clock ID to represent the root crystal/PLL, and I'd expect there are a actually a variety of intermediate clocks between this and these peripherals).
 
