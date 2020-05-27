@@ -174,6 +174,8 @@ Unique device IDs:
  * 0x00000006: I2C2
  * 0x00000007: SPI
  * 0x00000008: CCP2TX
+ * 0x00000009: Unknown (RPi4)
+ * 0x0000000a: Unknown (RPi4)
 
 #### Get power state
  * Tag: 0x00020001
