@@ -309,6 +309,20 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
 
 Next enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
 
+#### Get clock rate measured
+ * Tag: 0x00030047
+ * Request:
+   * Length: 4
+   * Value:
+     * u32: clock id
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: clock id
+     * u32: rate (in Hz)
+
+Get the true/actual clock rate (instead of the last requested value returned by "Get clock rate"/0x0003002) which respects clamping, throttling and clock divider limitations.
+
 #### Set clock rate
  * Tag: 0x00038002
  * Request:
