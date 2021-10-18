@@ -309,6 +309,57 @@ All clocks are the **base clocks** for those peripherals, e.g. 3MHz for UART, 50
 
 Next enable rate should be returned even if the clock is not running. A rate of 0 is returned if the clock does not exist.
 
+#### Get onboard LED status
+ * Tag: 0x00030041
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: pin number
+     * u32: status
+   * Pin:
+     * 42: status led
+     * 130: power led
+
+Response is the LED pin number and its status (0 or 1).
+
+#### Test onboard LED status
+ * Tag: 0x00034041
+ * Request:
+   * Length: 0
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: pin number
+     * u32: status
+   * Pin:
+     * 42: status led
+     * 130: power led
+
+Response is the LED pin number and its status (0 or 1).
+
+#### Set onboard LED status
+ * Tag: 0x00038041
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: pin number
+     * u32: status
+   * Pin:
+     * 42: status led
+     * 130: power led
+ * Response:
+   * Length: 8
+   * Value:
+     * u32: pin number
+     * u32: status
+   * Pin:
+     * 42: status led
+     * 130: power led
+
+Response is the LED pin number and the status to set (0 or 1) .
+
 #### Get clock rate measured
  * Tag: 0x00030047
  * Request:
