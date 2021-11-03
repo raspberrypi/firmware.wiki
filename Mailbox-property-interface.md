@@ -1096,3 +1096,16 @@ if Set Cursor Info hasn't been called a default cursor will be used (64x64 with 
 (swarren: I agree that a single message for each of framebuffer get/test/set might be better - that way, the complete configuration is always available for test or set to operate on, although for test, the individual test messages might be useful alongside the overall configuration test message. What about multi-head; can both HDMI and TV out be active at once, or is there only 1 head? Are options like HDMI YUV vs. RGB, HDMI audio, <del>HDMI EDID retrieval,</del> HDMI reduced CE vs. PC RGB space, ... supported?)
 
 (lp0: having a single message does not imply that the complete configuration is always available - the caller may be using an older version that lacks additional information, and all these extra options would be more easily supported as separate values than adding to a single large struct)
+
+
+#### Set Screen Gamma (Pi3 only)
+ * Tag: 0x00008012
+ * Request:
+   * Length: 8
+   * Value:
+     * u32: display number
+     * u32: address of 768 byte gamma table: 256 bytes red, 256 bytes green, 256 blue.
+ * Response:
+   * Length: 0
+
+The tag was [added on 2019-01-09](https://github.com/raspberrypi/firmware/issues/971#issuecomment-452776264). As the Pi4 uses a different gamma mechanism, this tag [currently doesn't work on the Pi4](https://github.com/raspberrypi/firmware/issues/1274). The developer has written a small [example program](https://github.com/JamesH65/setgamma).
