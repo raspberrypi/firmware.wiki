@@ -470,7 +470,7 @@ Unique voltage IDs:
    * Length: 8
    * Value:
      * u32: voltage id
-     * u32: value (offset from 1.2V in units of 0.025V)
+     * u32: value (absolute voltage in microvolts)
 
 The voltage value may be clamped to the supported range.
 A value of 0x80000000 means the id was not valid.
@@ -481,12 +481,15 @@ A value of 0x80000000 means the id was not valid.
    * Length: 8
    * Value:
      * u32: voltage id
-     * u32: value (offset from 1.2V in units of 0.025V)
+     * u32: value (specified as follows:
+       * value <= 16: relative to platform-specific typical voltage, in 25mV steps
+       * 16 < value < 50000: relative to platform-specific typical voltage, in microvolts
+       * value >= 500000: absolute voltage in microvolts
  * Response:
    * Length: 8
    * Value:
      * u32: voltage id
-     * u32: value (offset from 1.2V in units of 0.025V)
+     * u32: value (absolute voltage in microvolts)
 
 The voltage value may be clamped to the supported range.
 A value of 0x80000000 means the id was not valid.
@@ -501,7 +504,7 @@ A value of 0x80000000 means the id was not valid.
    * Length: 8
    * Value:
      * u32: voltage id
-     * u32: value (offset from 1.2V in units of 0.025V)
+     * u32: value (absolute voltage in microvolts)
 
 Return the maximum supported voltage rate for the given id. Voltages should not be set higher than this.
 
@@ -515,7 +518,7 @@ Return the maximum supported voltage rate for the given id. Voltages should not 
    * Length: 8
    * Value:
      * u32: voltage id
-     * u32: value (offset from 1.2V in units of 0.025V)
+     * u32: value (absolute voltage in microvolts)
 
 Return the minimum supported voltage rate for the given id. This may be used when idle.
 
