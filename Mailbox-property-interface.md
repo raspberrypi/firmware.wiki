@@ -483,7 +483,7 @@ A value of 0x80000000 means the id was not valid.
      * u32: voltage id
      * u32: value (specified as follows:
        * value <= 16: relative to platform-specific typical voltage, in 25mV steps
-       * 16 < value < 50000: relative to platform-specific typical voltage, in microvolts
+       * 16 < value < 500000: relative to platform-specific typical voltage, in microvolts
        * value >= 500000: absolute voltage in microvolts
  * Response:
    * Length: 8
