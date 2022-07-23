@@ -575,6 +575,7 @@ MEM_FLAG_ZERO = 1 << 4,  /* initialise buffer to all zeros */
 MEM_FLAG_NO_INIT = 1 << 5, /* don't initialise (default is initialise to all ones */
 MEM_FLAG_HINT_PERMALOCK = 1 << 6, /* Likely to be locked for long periods of time. */
 ```
+On error handle returns as 0
 #### Lock memory
  * Tag: 0x0003000d
  * Request:
