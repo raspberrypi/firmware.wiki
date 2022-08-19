@@ -575,7 +575,8 @@ MEM_FLAG_ZERO = 1 << 4,  /* initialise buffer to all zeros */
 MEM_FLAG_NO_INIT = 1 << 5, /* don't initialise (default is initialise to all ones */
 MEM_FLAG_HINT_PERMALOCK = 1 << 6, /* Likely to be locked for long periods of time. */
 ```
-On error handle returns as 0
+handle != 0 is success.
+
 #### Lock memory
  * Tag: 0x0003000d
  * Request:
@@ -587,7 +588,8 @@ On error handle returns as 0
    * Value:
      * u32: bus address
 
-Lock buffer in place, and return a bus address. Must be done before memory can be accessed
+Lock buffer in place, and return a bus address. Must be done before memory can be accessed.
+bus address != 0 is success.
 
 #### Unlock memory
  * Tag: 0x0003000e
