@@ -49,7 +49,7 @@ The following procedure is used sometimes around physical device accesses.
 
 ### Sample code
 This code is untested and is written for clarity rather than brevity or efficiency, but is provided for convenience.
-
+```C
 	#define MAIL_BASE 0xB880	// Base address for the mailbox registers
 	
 	// This bit is set in the status register if there is no space to write into the mailbox
@@ -99,3 +99,4 @@ This code is untested and is written for clarity rather than brevity or efficien
 	{
 		*reinterpret_cast<T *>(MAPPED_REGISTERS_BASE + BaseAddress + Offset) = Data;
 	}
+```
