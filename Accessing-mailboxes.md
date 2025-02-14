@@ -30,23 +30,24 @@ For example, if you have created a framebuffer description structure in memory (
 Memory barriers or data cache invalidation/flushing may be required around mailbox accesses, details on this needs to be added to this page (or the page for the particular mailbox/channel that requires it) by someone who knows the details.
 
 The following instructions are taken from http://infocenter.arm.com/help/topic/com.arm.doc.ddi0360f/I1014942.html. Any unneeded register can be used in the following example instead of r3.
-
-	mov r3, #0				# The read register Should Be Zero before the call
-	mcr p15, 0, r3, C7, C6, 0		# Invalidate Entire Data Cache
-	mcr p15, 0, r3, c7, c10, 0		# Clean Entire Data Cache
-	mcr p15, 0, r3, c7, c14, 0		# Clean and Invalidate Entire Data Cache
-	mcr p15, 0, r3, c7, c10, 4		# Data Synchronization Barrier
-	mcr p15, 0, r3, c7, c10, 5		# Data Memory Barrier
+```asm
+mov r3, #0				# The read register Should Be Zero before the call
+mcr p15, 0, r3, C7, C6, 0		# Invalidate Entire Data Cache
+mcr p15, 0, r3, c7, c10, 0		# Clean Entire Data Cache
+mcr p15, 0, r3, c7, c14, 0		# Clean and Invalidate Entire Data Cache
+mcr p15, 0, r3, c7, c10, 4		# Data Synchronization Barrier
+mcr p15, 0, r3, c7, c10, 5		# Data Memory Barrier
+```
 
 The following procedure is used sometimes around physical device accesses.
-
-	MemoryBarrier:
-		mcr p15, 0, r3, c7, c5, 0	# Invalidate instruction cache
-		mcr p15, 0, r3, c7, c5, 6	# Invalidate BTB
-		mcr p15, 0, r3, c7, c10, 4	# Drain write buffer
-		mcr p15, 0, r3, c7, c5, 4	# Prefetch flush
-		mov pc, lr					# Return
-
+```asm
+MemoryBarrier:
+	mcr p15, 0, r3, c7, c5, 0	# Invalidate instruction cache
+	mcr p15, 0, r3, c7, c5, 6	# Invalidate BTB
+	mcr p15, 0, r3, c7, c10, 4	# Drain write buffer
+	mcr p15, 0, r3, c7, c5, 4	# Prefetch flush
+	mov pc, lr					# Return
+```
 ### Sample code
 This code is untested and is written for clarity rather than brevity or efficiency, but is provided for convenience.
 ```C
